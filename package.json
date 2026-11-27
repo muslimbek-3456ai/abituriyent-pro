@@ -1,0 +1,8 @@
+{
+  "name": "abiturientpro-domla-ai",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "dev": "vercel dev" },
+  "devDependencies": { "vercel": "^41.0.0" }
+}

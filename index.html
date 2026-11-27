@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abituriyent Pro — Ochiq Tayyorlov Platformasi</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+    colors: { slate: { 850: '#152033', 900: '#0f172a', 950: '#090d16' } }
+  } }
+}
+</script>
+<style>
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#0f172a}
+::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#475569}
+.fade-in{animation:fadeIn .2s ease-out forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Domla AI vidjeti ===== */
+.domla-avatar{display:inline-block;flex-shrink:0;border-radius:9999px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23e0f2fe'/%3E%3Cstop offset='1' stop-color='%2360a5fa'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='34' r='26' fill='url(%23g)'/%3E%3Cpath d='M14 17l18-8 18 8-18 8z' fill='%231e3a8a'/%3E%3Cpath d='M47 18v8' stroke='%23fbbf24' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='27.5' r='2.2' fill='%23fbbf24'/%3E%3Ccircle cx='24' cy='35' r='3.4' fill='%230f172a'/%3E%3Ccircle cx='40' cy='35' r='3.4' fill='%230f172a'/%3E%3Ccircle cx='25' cy='34' r='1' fill='%23fff'/%3E%3Ccircle cx='41' cy='34' r='1' fill='%23fff'/%3E%3Cpath d='M25 44q7 5 14 0' stroke='%230f172a' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/cover no-repeat}
+.domla-tab{color:#94a3b8;transition:background .15s,color .15s}
+.domla-tab:hover{color:#e2e8f0}
+.domla-tab.active{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+.domla-chip{white-space:nowrap;padding:.35rem .75rem;border-radius:9999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;font-size:12px}
+.domla-chip:hover{background:rgba(255,255,255,.12)}
+#domla-input:focus-visible{outline:none}
+.domla-bot{background:#163a6b;border:1px solid rgba(125,170,255,.18);color:#e2e8f0}
+.domla-user{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff}
+.domla-dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#93c5fd;animation:domlaDot 1s infinite ease-in-out}
+.domla-dots span:nth-child(2){animation-delay:.15s}.domla-dots span:nth-child(3){animation-delay:.3s}
+@keyframes domlaDot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+</style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+<!-- ============ AUTH GATE (QAT'IY TEKSHIRUV + KODNI TIKLASH) ============ -->
+<div id="auth-gate" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 my-auto">
+    <div class="text-center space-y-2">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 via-emerald-500 to-indigo-500 p-[1px] mx-auto">
+        <div class="w-full h-full bg-slate-900 rounded-[15px] flex items-center justify-center"><i class="fa-solid fa-graduation-cap text-sky-400 text-xl"></i></div>
+      </div>
+      <h1 class="text-2xl font-extrabold text-white tracking-tight">Abituriyent<span class="text-sky-400">Pro</span></h1>
+      <p class="text-xs sm:text-sm text-slate-400">Fizika, Matematika, Informatika, Kimyo va Biologiya fanlaridan ochiq tayyorlov platformasi</p>
+    </div>
+
+    <div id="auth-tabs" class="grid grid-cols-2 gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/60">
+      <button type="button" onclick="switchAuthTab('register')" id="auth-tab-register" class="py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition-all">Ro'yxatdan o'tish</button>
+      <button type="button" onclick="switchAuthTab('login')" id="auth-tab-login" class="py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all">Kirish</button>
+    </div>
+
+    <form id="form-register" onsubmit="handleRegister(event)" class="space-y-3.5" novalidate>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label for="reg-firstname" class="block text-xs font-medium text-slate-400 mb-1">Ism *</label>
+          <input type="text" id="reg-firstname" required maxlength="40" placeholder="Sardor" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500"></div>
+        <div><label for="reg-lastname" class="block text-xs font-medium text-slate-400 mb-1">Familiya *</label>
+          <input type="text" id="reg-lastname" required maxlength="40" placeholder="Aliyev" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500"></div>
+      </div>
+      <div><label for="reg-contact" class="block text-xs font-medium text-slate-400 mb-1">Telefon raqam yoki Gmail *</label>
+        <input type="text" id="reg-contact" required maxlength="60" placeholder="+998 90 123 45 67 yoki name@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500"></div>
+      <div><label for="reg-password" class="block text-xs font-medium text-slate-400 mb-1">Shaxsiy kod (parol) *</label>
+        <input type="password" id="reg-password" required minlength="6" maxlength="40" placeholder="Kamida 6 belgi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500"></div>
+      <div><label for="reg-track" class="block text-xs font-medium text-slate-400 mb-1">Asosiy yo'nalish *</label>
+        <select id="reg-track" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          <option value="Matematika - Informatika">Matematika - Informatika</option>
+          <option value="Fizika - Matematika">Fizika - Matematika</option>
+          <option value="Kimyo - Biologiya">Kimyo - Biologiya</option>
+          <option value="Barcha 5 fan (Kompleks)">Barcha 5 fan (Kompleks)</option>
+        </select></div>
+      <p id="reg-error-msg" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg"></p>
+      <button type="submit" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2 mt-2">
+        <i class="fa-solid fa-user-plus"></i> Ro'yxatdan o'tish va boshlash</button>
+    </form>
+
+    <form id="form-login" onsubmit="handleLogin(event)" class="hidden space-y-4" novalidate>
+      <div><label for="login-contact" class="block text-xs font-medium text-slate-400 mb-1">Telefon raqam yoki Gmail</label>
+        <input type="text" id="login-contact" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500"></div>
+      <div><label for="login-password" class="block text-xs font-medium text-slate-400 mb-1">Kod (Parol)</label>
+        <input type="password" id="login-password" required placeholder="Kodni kiriting" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500">
+        <div class="flex items-center justify-between mt-1.5">
+          <p class="text-[11px] text-slate-500">Faqat ro'yxatdan o'tgan hisob bilan kiring.</p>
+          <button type="button" onclick="openRecoveryView()" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 transition-all">Kodni tiklash</button>
+        </div>
+      </div>
+      <p id="login-error-msg" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg"></p>
+      <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+        <i class="fa-solid fa-right-to-bracket"></i> Tizimga kirish</button>
+    </form>
+
+    <div id="form-recovery" class="hidden space-y-4">
+      <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs text-slate-300 leading-relaxed">
+        Ro'yxatdan o'tgan <b>Gmail</b> yoki <b>telefon raqamingizni</b> kiriting. Tasdiqlash yuboriladi.
+      </div>
+      <div>
+        <label for="rec-contact" class="block text-xs font-medium text-slate-400 mb-1">Gmail yoki Telefon raqam *</label>
+        <input type="text" id="rec-contact" required placeholder="name@gmail.com yoki +998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500">
+      </div>
+      <p id="rec-error-msg" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg"></p>
+      <div id="rec-link-box" class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 space-y-2"></div>
+      <button type="button" onclick="handleSendRecovery()" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+        <i class="fa-solid fa-paper-plane"></i> Tiklash xabarini yuborish
+      </button>
+      <button type="button" onclick="switchAuthTab('login')" class="w-full py-2 text-xs text-slate-400 hover:text-white transition-all">← Kirishga qaytish</button>
+    </div>
+
+    <form id="form-reset-password" onsubmit="handleSaveNewPassword(event)" class="hidden space-y-4" novalidate>
+      <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300">
+        Tasdiqlandi! Yangi kodni kiriting — avvalgi barcha ma'lumot va natijalaringiz saqlanib qoladi.
+      </div>
+      <div>
+        <label for="new-pass-input" class="block text-xs font-medium text-slate-400 mb-1">Yangi kod *</label>
+        <input type="password" id="new-pass-input" required minlength="6" placeholder="Kamida 6 belgi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500">
+      </div>
+      <div>
+        <label for="new-pass-confirm" class="block text-xs font-medium text-slate-400 mb-1">Yangi kodni tasdiqlang *</label>
+        <input type="password" id="new-pass-confirm" required minlength="6" placeholder="Kodni qayta kiriting" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500">
+      </div>
+      <p id="reset-error-msg" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-2 rounded-lg"></p>
+      <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+        <i class="fa-solid fa-check-double"></i> Yangi kodni saqlash va kirish
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div id="brand-logo-trigger" class="flex items-center gap-3 cursor-pointer select-none" onclick="handleLogoClick()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-emerald-500 to-indigo-500 p-[1px]">
+          <div class="w-full h-full bg-slate-900 rounded-[11px] flex items-center justify-center"><i class="fa-solid fa-graduation-cap text-sky-400 text-lg"></i></div>
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-white">Abituriyent<span class="text-sky-400">Pro</span></span>
+          <span class="hidden sm:block text-[11px] text-slate-400 leading-none">Ochiq tayyorlov platformasi</span>
+        </div>
+      </div>
+
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 bg-slate-800/60 p-1 rounded-xl border border-slate-700/50"></nav>
+
+      <div class="hidden sm:flex items-center gap-2.5">
+        <button type="button" onclick="toggleDomlaDrawer()" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 border border-sky-500/30 text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-robot"></i> Domla AI
+        </button>
+        <div class="flex items-center gap-2.5 bg-slate-800/80 border border-slate-700/70 px-3 py-1.5 rounded-xl">
+          <div class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold" id="nav-user-initials">SA</div>
+          <div class="leading-tight">
+            <div class="text-xs font-semibold text-white" id="nav-user-name">Abituriyent</div>
+            <div class="text-[10px] text-slate-400" id="nav-user-track">Yo'nalish</div>
+          </div>
+        </div>
+        <button type="button" onclick="logoutUser()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 border border-slate-700/70 text-xs font-medium transition-all flex items-center gap-1.5" title="Chiqish">
+          <i class="fa-solid fa-right-from-bracket"></i> Chiqish</button>
+      </div>
+
+      <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Menyu">
+        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i></button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden bg-slate-850 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+    <div class="flex items-center justify-between px-3 py-2.5 mb-2 rounded-xl bg-slate-800/70 border border-slate-700/60">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold" id="mobile-user-initials">SA</div>
+        <div>
+          <div class="text-xs font-semibold text-white" id="mobile-user-name">Abituriyent</div>
+          <div class="text-[10px] text-slate-400" id="mobile-user-track">Yo'nalish</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleDomlaDrawer(); toggleMobileMenu()" class="text-xs text-sky-400 font-medium px-2.5 py-1 rounded-lg bg-sky-500/15">Domla AI</button>
+        <button type="button" onclick="logoutUser()" class="text-xs text-rose-400 font-medium px-2.5 py-1 rounded-lg bg-rose-500/10">Chiqish</button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="space-y-1"></div>
+  </div>
+</header>
+
+<main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+<!-- ============ VIEW: HOME ============ -->
+<section id="view-home" class="view-section fade-in space-y-8">
+  <div class="relative overflow-hidden rounded-2xl bg-slate-800/70 border border-slate-700/70 p-6 sm:p-10">
+    <div class="relative z-10 max-w-3xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-700 text-xs font-medium text-slate-300">
+        <i class="fa-solid fa-bolt text-amber-400"></i> Xush kelibsiz, <span id="hero-welcome-name" class="text-white font-semibold">Abituriyent</span>!
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+        OTM kirish imtihonlariga <span class="text-sky-400">Fizika</span>, <span class="text-emerald-400">Matematika</span>, <span class="text-indigo-400">Informatika</span>, <span class="text-amber-400">Kimyo</span> va <span class="text-rose-400">Biologiya</span>dan tayyorlaning</h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">DTM standartidagi testlar, video darsliklar, har bir savol uchun qadamma-qadam yechim tushuntirishlari va eng muhim formulalar to'plami.</p>
+      <div class="pt-2 flex flex-wrap gap-3">
+        <button type="button" onclick="startQuiz('blok')" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-all flex items-center gap-2"><i class="fa-solid fa-play"></i> Blok testni boshlash</button>
+        <button type="button" onclick="navigateTo('videos')" class="px-6 py-3 rounded-xl bg-slate-700/70 hover:bg-slate-700 text-white font-medium text-sm border border-slate-600/60 transition-all flex items-center gap-2"><i class="fa-solid fa-circle-play text-sky-400"></i> Video darsliklar</button>
+        <button type="button" onclick="navigateTo('formulas')" class="px-6 py-3 rounded-xl bg-slate-700/70 hover:bg-slate-700 text-white font-medium text-sm border border-slate-600/60 transition-all flex items-center gap-2"><i class="fa-solid fa-book"></i> Formulalar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-slate-800/50 border border-slate-800 rounded-2xl p-4 sm:p-5"><div class="text-slate-400 text-xs font-medium mb-1">Yechilgan testlar</div><div class="text-2xl sm:text-3xl font-bold text-white" id="stat-tests-count">0</div><div class="text-[11px] text-slate-500 mt-1">Ushbu qurilmada</div></div>
+    <div class="bg-slate-800/50 border border-slate-800 rounded-2xl p-4 sm:p-5"><div class="text-slate-400 text-xs font-medium mb-1">Jami ishlangan savollar</div><div class="text-2xl sm:text-3xl font-bold text-sky-400" id="stat-questions-count">0</div><div class="text-[11px] text-slate-500 mt-1">5 ta fan bo'yicha</div></div>
+    <div class="bg-slate-800/50 border border-slate-800 rounded-2xl p-4 sm:p-5"><div class="text-slate-400 text-xs font-medium mb-1">O'rtacha aniqlik</div><div class="text-2xl sm:text-3xl font-bold text-emerald-400" id="stat-accuracy">0%</div><div class="text-[11px] text-slate-500 mt-1">To'g'ri javoblar ulushi</div></div>
+    <div class="bg-slate-800/50 border border-slate-800 rounded-2xl p-4 sm:p-5"><div class="text-slate-400 text-xs font-medium mb-1">Eng yuqori natija</div><div class="text-2xl sm:text-3xl font-bold text-indigo-400" id="stat-best-score">0 ball</div><div class="text-[11px] text-slate-500 mt-1">Shaxsiy rekord</div></div>
+  </div>
+
+  <div>
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg sm:text-xl font-bold text-white">Asosiy fanlar</h2>
+      <span class="text-xs text-slate-400">Yo'nalishni tanlang</span>
+    </div>
+    <div id="home-subjects" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+
+  <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="space-y-2 max-w-2xl">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-semibold">DTM Standarti</span>
+        <span class="text-xs text-slate-400">15 ta savol • 30 daqiqa</span>
+      </div>
+      <h3 class="text-xl font-bold text-white">Kompleks Blok Test (Fizika, Matematika, Informatika, Kimyo, Biologiya)</h3>
+      <p class="text-sm text-slate-400">Haqiqiy imtihon muhitini his qiling. Fanlardan saralangan savollar, umumiy taymer va DTM ball tizimi asosida yakuniy baholash.</p>
+    </div>
+    <button type="button" onclick="startQuiz('blok')" class="w-full md:w-auto shrink-0 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-emerald-500 to-indigo-500 hover:opacity-95 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+      <i class="fa-solid fa-stopwatch"></i> Blok testni boshlash</button>
+  </div>
+</section>
+
+<!-- ============ VIEW: QUIZ ============ -->
+<section id="view-quiz" class="view-section hidden fade-in">
+  <div id="quiz-lobby" class="space-y-6">
+    <div>
+      <h2 class="text-2xl font-bold text-white">Test yo'nalishini tanlang</h2>
+      <p class="text-sm text-slate-400 mt-1">Har bir savol yakunida batafsil yechim tushuntirishi taqdim etiladi.</p>
+    </div>
+    <div id="lobby-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </div>
+
+  <div id="quiz-active" class="hidden space-y-6">
+    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span id="quiz-subject-badge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-sky-500/20 text-sky-400 border border-sky-500/30">Fizika</span>
+        <span class="text-sm text-slate-300 font-medium">Savol: <span id="quiz-progress-text" class="text-white font-bold">1 / 10</span></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="quiz-timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 font-mono text-sm font-semibold text-slate-200">
+          <i class="fa-regular fa-clock text-sky-400"></i><span id="quiz-timer">15:00</span></div>
+        <button type="button" onclick="togglePauseQuiz()" id="btn-pause-quiz" class="p-2 rounded-xl bg-slate-700/70 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-all" title="Pauza"><i class="fa-solid fa-pause"></i></button>
+        <button type="button" onclick="openFinishConfirmModal()" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs sm:text-sm font-semibold transition-all">Yakunlash</button>
+      </div>
+    </div>
+
+    <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+      <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-300" style="width:0%"></div>
+    </div>
+
+    <div id="quiz-paused-banner" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-2xl p-8 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-pause"></i></div>
+      <h3 class="text-lg font-bold text-white">Test vaqtincha to'xtatildi</h3>
+      <p class="text-sm text-slate-400">Davom etish uchun quyidagi tugmani bosing.</p>
+      <button type="button" onclick="togglePauseQuiz()" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm">Davom etish</button>
+    </div>
+
+    <div id="quiz-main-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 sm:p-7 flex flex-col justify-between space-y-6">
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <span id="question-topic-tag" class="text-xs font-medium text-slate-400 bg-slate-900/80 px-3 py-1 rounded-lg border border-slate-700/60">Mavzu</span>
+            <span id="question-points-tag" class="text-xs font-medium text-slate-400">3.1 ball</span>
+          </div>
+          <div id="question-text" class="text-base sm:text-lg font-medium text-white leading-relaxed">Savol matni...</div>
+          <div id="options-container" class="space-y-3 pt-2"></div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Tezkor tugmalar: A–D yoki 1–4 javob tanlaydi, ← → savollar orasida yuradi.</p>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-700/60">
+          <button type="button" onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl bg-slate-700/60 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-sm font-medium flex items-center gap-2 transition-all"><i class="fa-solid fa-chevron-left text-xs"></i> Oldingi</button>
+          <button type="button" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold flex items-center gap-2 transition-all">Keyingi <i class="fa-solid fa-chevron-right text-xs"></i></button>
+        </div>
+      </div>
+
+      <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 space-y-4 h-fit">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-bold text-white">Savollar xaritasi</h4>
+          <span id="answered-counter" class="text-xs text-slate-400">0/10 belgilandi</span>
+        </div>
+        <div id="question-palette" class="grid grid-cols-5 gap-2"></div>
+        <div class="pt-3 border-t border-slate-700/60 flex items-center justify-between text-[11px] text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span> Belgilangan</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-700 inline-block"></span> Bo'sh</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="quiz-results" class="hidden space-y-8 fade-in">
+    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span id="result-subject-label" class="px-3 py-1 rounded-lg text-xs font-bold uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Natija</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white" id="result-headline">Ajoyib natija!</h2>
+          <p class="text-sm text-slate-400" id="result-subtext">Siz testni muvaffaqiyatli yakunladingiz.</p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 w-full lg:w-auto">
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-4 text-center"><div class="text-xs text-slate-400">To'g'ri</div><div class="text-xl sm:text-2xl font-bold text-emerald-400 mt-0.5" id="res-correct">0/10</div></div>
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-4 text-center"><div class="text-xs text-slate-400">Foiz</div><div class="text-xl sm:text-2xl font-bold text-sky-400 mt-0.5" id="res-percent">0%</div></div>
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-4 text-center"><div class="text-xs text-slate-400">DTM Ball</div><div class="text-xl sm:text-2xl font-bold text-amber-400 mt-0.5" id="res-points">0.0</div></div>
+        </div>
+      </div>
+
+      <div id="save-score-box" class="mt-6 pt-6 border-t border-slate-700/70 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div class="text-sm text-slate-300"><i class="fa-solid fa-trophy text-amber-400 mr-1.5"></i> Natijangizni ochiq reyting jadvaliga qo'shasizmi?</div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="applicant-name-input" placeholder="Ismingiz (masalan: Sardor A.)" maxlength="28" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500">
+          <button type="button" onclick="saveResultToLeaderboard()" id="btn-save-score" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-all whitespace-nowrap">Reytingga saqlash</button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" onclick="resetToQuizLobby()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-all flex items-center gap-2"><i class="fa-solid fa-rotate-right"></i> Boshqa test ishlash</button>
+        <button type="button" onclick="navigateTo('leaderboard')" class="px-5 py-2.5 rounded-xl bg-slate-700/70 hover:bg-slate-700 text-white font-medium text-sm transition-all flex items-center gap-2"><i class="fa-solid fa-ranking-star"></i> Reytingni ko'rish</button>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-list-check text-sky-400"></i> Savollar tahlili va yechim tushuntirishlari</h3>
+      <div id="review-list" class="space-y-4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIEW: VIDEOS ============ -->
+<section id="view-videos" class="view-section hidden fade-in space-y-6">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-bold text-white">Video Darsliklar</h2>
+      <p class="text-sm text-slate-400 mt-1">Fizika, Matematika, Informatika, Kimyo va Biologiya fanlaridan video ma'ruzalar va misollar tahlili.</p>
+    </div>
+    <div class="relative w-full md:w-72">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+      <input type="text" id="video-search" oninput="renderVideos()" placeholder="Dars mavzusini qidirish..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-400">
+    </div>
+  </div>
+  <div id="video-tabs" class="flex flex-wrap gap-2"></div>
+  <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</section>
+
+<!-- ============ VIEW: FORMULAS ============ -->
+<section id="view-formulas" class="view-section hidden fade-in space-y-6">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-bold text-white">Formulalar va Qoidalar Bazasi</h2>
+      <p class="text-sm text-slate-400 mt-1">Imtihon oldidan eng muhim formulalar, reaksiyalar va qoidalarni takrorlang.</p>
+    </div>
+    <div class="relative w-full md:w-72">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+      <input type="text" id="formula-search" oninput="renderFormulas()" placeholder="Formula yoki mavzu qidirish..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-400">
+    </div>
+  </div>
+  <div id="formula-tabs" class="flex flex-wrap gap-2"></div>
+  <div id="formulas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+</section>
+
+<!-- ============ VIEW: LEADERBOARD ============ -->
+<section id="view-leaderboard" class="view-section hidden fade-in space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-bold text-white">Ochiq Abituriyentlar Reytingi</h2>
+      <p class="text-sm text-slate-400 mt-1">Eng yuqori ball to'plagan ishtirokchilar ro'yxati.</p>
+    </div>
+    <select id="leaderboard-filter" onchange="renderLeaderboard()" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+      <option value="all">Barcha yo'nalishlar</option>
+      <option value="blok">Blok Test (DTM)</option>
+      <option value="fizika">Fizika</option>
+      <option value="matematika">Matematika</option>
+      <option value="informatika">Informatika</option>
+      <option value="kimyo">Kimyo</option>
+      <option value="biologiya">Biologiya</option>
+    </select>
+  </div>
+  <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead><tr class="bg-slate-800/90 border-b border-slate-700 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <th class="py-4 px-5 w-16">O'rin</th><th class="py-4 px-5">Abituriyent</th><th class="py-4 px-5">Yo'nalish</th><th class="py-4 px-5">Natija</th><th class="py-4 px-5 text-right">Ball</th>
+        </tr></thead>
+        <tbody id="leaderboard-body" class="divide-y divide-slate-800 text-sm"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ DOMLA AI — SUZUVCHI YORDAMCHI VIDJET ============ -->
+<button type="button" id="domla-launcher" onclick="toggleDomlaDrawer()" aria-label="Domla AI yordamchisini ochish"
+  class="fixed right-4 sm:right-6 bottom-20 z-[998] w-14 h-14 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 shadow-xl shadow-blue-900/50 flex items-center justify-center hover:scale-105 transition-transform">
+  <span class="domla-avatar w-11 h-11"></span>
+  <span class="absolute top-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-slate-900"></span>
+</button>
+
+<aside id="domla-side-panel" role="dialog" aria-label="Domla AI"
+  class="hidden fixed z-[999] right-0 sm:right-6 bottom-0 sm:bottom-20 w-full sm:w-[380px] h-[100dvh] sm:h-[600px] sm:max-h-[calc(100vh-110px)] rounded-none sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl shadow-black/60 border border-sky-900/60 bg-gradient-to-b from-[#0e2a4f] to-[#0a1830]">
+  <div class="px-4 pt-4 pb-3 flex items-center justify-between shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="relative">
+        <span class="domla-avatar w-11 h-11"></span>
+        <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0e2a4f]"></span>
+      </div>
+      <div>
+        <div class="text-base font-bold text-white leading-tight">Domla AI</div>
+        <div class="text-xs text-sky-200/70">Platformangiz yordamchisi</div>
+      </div>
+    </div>
+    <button type="button" onclick="toggleDomlaDrawer()" aria-label="Yopish" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="mx-4 mb-3 p-1 rounded-2xl bg-black/25 border border-white/5 grid grid-cols-2 gap-1 shrink-0">
+    <button type="button" id="domla-tab-ask" onclick="setDomlaTab('ask')" class="domla-tab py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-regular fa-message"></i> Savol berish</button>
+    <button type="button" id="domla-tab-report" onclick="setDomlaTab('report')" class="domla-tab py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-regular fa-flag"></i> Xato haqida xabar</button>
+  </div>
+
+  <!-- Savol berish -->
+  <div id="domla-pane-ask" class="flex-1 flex flex-col min-h-0">
+    <div id="domla-messages" class="flex-1 px-4 py-2 overflow-y-auto space-y-3 text-sm leading-relaxed"></div>
+    <div id="domla-quick" class="px-4 pb-2 flex gap-1.5 overflow-x-auto shrink-0">
+      <button type="button" onclick="sendQuickDomla('Sayt qanday ishlaydi?')" class="domla-chip">Sayt haqida</button>
+      <button type="button" onclick="sendQuickDomla('Blok test qoidalari qanday?')" class="domla-chip">Blok test</button>
+      <button type="button" onclick="sendQuickDomla('Fizikadan bitta mashq savol ber')" class="domla-chip">Mashq savol</button>
+      <button type="button" onclick="sendQuickDomla('Kodimni (parolimni) unutdim, nima qilay?')" class="domla-chip">Parolni unutdim</button>
+    </div>
+    <form onsubmit="handleDomlaSubmit(event)" class="m-3 mt-1 p-1.5 pl-4 rounded-full bg-black/30 border border-white/10 flex items-center gap-2 shrink-0">
+      <input type="text" id="domla-input" autocomplete="off" maxlength="2000" placeholder="Istalgan savolingizni yozing..." class="flex-1 min-w-0 bg-transparent text-sm text-white placeholder-slate-400 outline-none border-0 focus:ring-0">
+      <button type="submit" aria-label="Yuborish" class="w-10 h-10 shrink-0 rounded-full bg-blue-500 hover:bg-blue-400 disabled:opacity-50 text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Xato haqida xabar -->
+  <div id="domla-pane-report" class="hidden flex-1 flex-col min-h-0 px-4 pb-4 gap-3 overflow-y-auto">
+    <p class="text-sm text-sky-100/80 leading-relaxed">Saytda xato topdingizmi (noto‘g‘ri javob, ishlamayotgan tugma, ochilmayotgan video)? Qisqacha yozing — administratorga yetkazamiz.</p>
+    <select id="domla-report-type" class="w-full px-3 py-2.5 rounded-xl bg-black/30 border border-white/10 text-sm text-white">
+      <option value="Test savolida xato">Test savolida xato</option>
+      <option value="Sayt ishlamayapti">Sayt / tugma ishlamayapti</option>
+      <option value="Video ochilmayapti">Video ochilmayapti</option>
+      <option value="Kirish / parol muammosi">Kirish / parol muammosi</option>
+      <option value="Boshqa">Boshqa</option>
+    </select>
+    <textarea id="domla-report-text" rows="6" maxlength="1500" placeholder="Masalan: Fizika testidagi 4-savolda to‘g‘ri javob B bo‘lishi kerak..." class="w-full px-3 py-2.5 rounded-xl bg-black/30 border border-white/10 text-sm text-white placeholder-slate-400 resize-none"></textarea>
+    <p id="domla-report-msg" class="text-xs min-h-[1rem]"></p>
+    <button type="button" id="domla-report-btn" onclick="submitDomlaReport()" class="w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 disabled:opacity-50 text-white font-semibold text-sm flex items-center justify-center gap-2">
+      <i class="fa-regular fa-paper-plane"></i> Yuborish
+    </button>
+  </div>
+</aside>
+
+<footer class="border-t border-slate-800/80 bg-slate-900/60 mt-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+    <div><span class="font-semibold text-slate-300">Abituriyent Pro</span> — Fizika, Matematika, Informatika, Kimyo va Biologiya fanlaridan ochiq tayyorlov platformasi.</div>
+    <div>Barcha abituriyentlarga OTM kirish imtihonlarida omad tilaymiz!</div>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<div id="video-player-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+    <div class="px-5 py-3.5 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="modal-video-subject" class="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase bg-sky-500/15 text-sky-400 shrink-0">Fan</span>
+        <h3 id="modal-video-title" class="text-sm sm:text-base font-bold text-white truncate">Dars sarlavhasi</h3>
+      </div>
+      <button type="button" onclick="closeVideoPlayer()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 text-xs font-semibold shrink-0 transition-all"><i class="fa-solid fa-xmark mr-1"></i> Yopish</button>
+    </div>
+    <div class="aspect-video w-full bg-black">
+      <iframe id="modal-video-iframe" class="w-full h-full" src="" title="Video darslik" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="p-4 sm:p-5 bg-slate-900"><p id="modal-video-desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed"></p></div>
+  </div>
+</div>
+
+<div id="finish-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-xl">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-circle-question"></i></div>
+      <h3 class="text-lg font-bold text-white">Testni yakunlaysizmi?</h3>
+    </div>
+    <p id="finish-modal-text" class="text-sm text-slate-300 leading-relaxed">Yakunlangandan so'ng javoblarni o'zgartirib bo'lmaydi.</p>
+    <div class="flex items-center justify-end gap-3 pt-2">
+      <button type="button" onclick="closeFinishConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium">Davom etish</button>
+      <button type="button" onclick="confirmFinishQuiz()" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold">Ha, yakunlash</button>
+    </div>
+  </div>
+</div>
+
+<div id="admin-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 space-y-5 shadow-2xl">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+        <div><h3 class="text-base font-bold text-white">Admin Kirish</h3><p class="text-[11px] text-slate-400">Boshqaruv paneli himoyalangan</p></div>
+      </div>
+      <button type="button" onclick="closeAdminAuthModal()" class="text-slate-400 hover:text-white p-1" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+      <div>
+        <label for="admin-password-input" class="block text-xs font-medium text-slate-400 mb-1.5">Parolni kiriting</label>
+        <input type="password" id="admin-password-input" required placeholder="••••••••" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+      </div>
+      <p id="admin-auth-error" class="hidden text-xs text-rose-400">Parol noto'g'ri!</p>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all">Panelni ochish</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ TO'LIQ BOSHQARUV ADMIN PANELI ============ -->
+<div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto">
+    <div class="px-5 py-4 bg-slate-800/90 border-b border-slate-700 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-sliders"></i></div>
+        <div><h3 class="text-base sm:text-lg font-bold text-white">To'liq Boshqaruv Paneli (Admin)</h3><p class="text-xs text-slate-400">Savollar, videolar, formulalar, reyting, o'quvchilar va tizim boshqaruvi</p></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="exportAdminBackup()" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 border border-sky-500/30 text-xs font-semibold transition-all"><i class="fa-solid fa-download mr-1"></i> Eksport</button>
+        <label class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold cursor-pointer transition-all"><i class="fa-solid fa-upload mr-1"></i> Import
+          <input type="file" accept=".json" onchange="importAdminBackup(event)" class="hidden"></label>
+        <button type="button" onclick="closeAdminPanel()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 text-xs font-semibold transition-all"><i class="fa-solid fa-xmark mr-1"></i> Yopish</button>
+      </div>
+    </div>
+
+    <div class="px-5 pt-3 bg-slate-900 border-b border-slate-800 flex flex-wrap gap-1.5 shrink-0">
+      <button type="button" onclick="switchAdminTab('questions')" data-admin-tab="questions" class="admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-semibold border-b-2 border-amber-500 text-amber-400 bg-slate-800/50"><i class="fa-solid fa-circle-question mr-1"></i> Savollar (<span id="admin-tab-q-count">0</span>)</button>
+      <button type="button" onclick="switchAdminTab('videos')" data-admin-tab="videos" class="admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-white"><i class="fa-solid fa-video mr-1"></i> Videolar (<span id="admin-tab-v-count">0</span>)</button>
+      <button type="button" onclick="switchAdminTab('formulas')" data-admin-tab="formulas" class="admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-white"><i class="fa-solid fa-square-root-variable mr-1"></i> Formulalar (<span id="admin-tab-f-count">0</span>)</button>
+      <button type="button" onclick="switchAdminTab('leaderboard')" data-admin-tab="leaderboard" class="admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-white"><i class="fa-solid fa-trophy mr-1"></i> Reyting (<span id="admin-tab-l-count">0</span>)</button>
+      <button type="button" onclick="switchAdminTab('students')" data-admin-tab="students" class="admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-white"><i class="fa-solid fa-users mr-1"></i> O'quvchilar (<span id="admin-students-count">0</span>)</button>
+      <button type="button" onclick="switchAdminTab('system')" data-admin-tab="system" class="admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-white"><i class="fa-solid fa-gear mr-1"></i> Tizim</button>
+    </div>
+
+    <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-grow">
+      <!-- 1. SAVOLLAR -->
+      <div id="admin-section-questions" class="space-y-6">
+        <form onsubmit="handleAdminSaveQuestion(event)" class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 id="adm-q-form-title" class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-solid fa-pen text-amber-400"></i> Yangi test savoli yaratish</h4>
+            <button type="button" onclick="cancelEditQuestion()" id="adm-q-cancel-edit" class="hidden text-xs text-slate-400 hover:text-white">Tahrirni bekor qilish</button>
+          </div>
+          <input type="hidden" id="adm-q-edit-id" value="">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">Fan *</label>
+              <select id="adm-q-subject" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                <option value="fizika">Fizika</option><option value="matematika">Matematika</option><option value="informatika">Informatika</option><option value="kimyo">Kimyo</option><option value="biologiya">Biologiya</option></select></div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">Mavzu nomi *</label>
+              <input type="text" id="adm-q-topic" required maxlength="80" placeholder="Masalan: Kinematika" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">Ball *</label>
+              <input type="number" step="0.1" min="0.1" max="50" id="adm-q-points" value="3.1" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+          </div>
+          <div><label class="block text-xs font-medium text-slate-400 mb-1">Savol matni *</label>
+            <textarea id="adm-q-text" rows="2" required placeholder="Savol shartini kiriting..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></textarea></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">A variant *</label><input type="text" id="adm-q-opt0" required class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">B variant *</label><input type="text" id="adm-q-opt1" required class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">C variant *</label><input type="text" id="adm-q-opt2" required class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">D variant *</label><input type="text" id="adm-q-opt3" required class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">To'g'ri javob *</label>
+              <select id="adm-q-correct" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-emerald-400 font-semibold">
+                <option value="0">A variant</option><option value="1">B variant</option><option value="2">C variant</option><option value="3">D variant</option></select></div>
+            <div class="sm:col-span-2"><label class="block text-xs font-medium text-slate-400 mb-1">Yechim tushuntirishi</label>
+              <input type="text" id="adm-q-exp" placeholder="Qisqacha formula yoki yechim izohi..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+          </div>
+          <button type="submit" id="adm-q-submit-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all flex items-center gap-2"><i class="fa-solid fa-plus"></i> Savolni bazaga qo'shish</button>
+        </form>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-white">Barcha faol savollar (<span id="admin-custom-q-count">0</span>)</h4>
+            <div class="flex items-center gap-2">
+              <select id="adm-q-filter-subject" onchange="renderAdminLists()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+                <option value="all">Barcha fanlar</option>
+                <option value="fizika">Fizika</option><option value="matematika">Matematika</option><option value="informatika">Informatika</option><option value="kimyo">Kimyo</option><option value="biologiya">Biologiya</option>
+              </select>
+              <button type="button" onclick="restoreDefaultQuestions()" id="btn-restore-questions" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 text-xs font-semibold transition-all">
+                O'chirilgan standart savollarni tiklash (<span id="admin-deleted-q-count">0</span>)
+              </button>
+            </div>
+          </div>
+          <div id="admin-custom-questions-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- 2. VIDEOLAR -->
+      <div id="admin-section-videos" class="hidden space-y-6">
+        <form onsubmit="handleAdminSaveVideo(event)" class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 id="adm-v-form-title" class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-brands fa-youtube text-rose-500"></i> Yangi video darslik qo'shish</h4>
+            <button type="button" onclick="cancelEditVideo()" id="adm-v-cancel-edit" class="hidden text-xs text-slate-400 hover:text-white">Tahrirni bekor qilish</button>
+          </div>
+          <input type="hidden" id="adm-v-edit-id" value="">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">Fan *</label>
+              <select id="adm-v-subject" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                <option value="fizika">Fizika</option><option value="matematika">Matematika</option><option value="informatika">Informatika</option><option value="kimyo">Kimyo</option><option value="biologiya">Biologiya</option></select></div>
+            <div class="sm:col-span-2"><label class="block text-xs font-medium text-slate-400 mb-1">Dars sarlavhasi *</label>
+              <input type="text" id="adm-v-title" required maxlength="120" placeholder="Masalan: Kvadrat tenglamalar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2"><label class="block text-xs font-medium text-slate-400 mb-1">YouTube havolasi (URL) yoki 11 belgili ID *</label>
+              <input type="text" id="adm-v-url" required placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">Davomiyligi</label>
+              <input type="text" id="adm-v-duration" maxlength="10" placeholder="18:45" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+          </div>
+          <div><label class="block text-xs font-medium text-slate-400 mb-1">Dars haqida qisqacha ma'lumot</label>
+            <textarea id="adm-v-desc" rows="2" placeholder="Ushbu darsda nimalar o'rgatiladi..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></textarea></div>
+          <button type="submit" id="adm-v-submit-btn" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all flex items-center gap-2"><i class="fa-solid fa-plus"></i> Video darslikni joylash</button>
+        </form>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white">Saytdagi barcha video darsliklar (<span id="admin-videos-count">0</span>)</h4>
+          <div id="admin-videos-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 3. FORMULALAR -->
+      <div id="admin-section-formulas" class="hidden space-y-6">
+        <form onsubmit="handleAdminSaveFormula(event)" class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 id="adm-f-form-title" class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-solid fa-square-root-variable text-emerald-400"></i> Yangi formula qo'shish</h4>
+            <button type="button" onclick="cancelEditFormula()" id="adm-f-cancel-edit" class="hidden text-xs text-slate-400 hover:text-white">Tahrirni bekor qilish</button>
+          </div>
+          <input type="hidden" id="adm-f-edit-id" value="">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">Fan *</label>
+              <select id="adm-f-subject" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                <option value="fizika">Fizika</option><option value="matematika">Matematika</option><option value="informatika">Informatika</option><option value="kimyo">Kimyo</option><option value="biologiya">Biologiya</option></select></div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">Bo'lim / Kategoriya *</label>
+              <input type="text" id="adm-f-category" required maxlength="50" placeholder="Masalan: Mexanika" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+            <div><label class="block text-xs font-medium text-slate-400 mb-1">Sarlavha *</label>
+              <input type="text" id="adm-f-title" required maxlength="80" placeholder="Masalan: Om qonuni" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+          </div>
+          <div><label class="block text-xs font-medium text-slate-400 mb-1">Formula / Qoida *</label>
+            <input type="text" id="adm-f-formula" required placeholder="Masalan: I = U / R" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 font-mono text-sm text-sky-300"></div>
+          <div><label class="block text-xs font-medium text-slate-400 mb-1">Izoh *</label>
+            <input type="text" id="adm-f-desc" required placeholder="O'zgaruvchilar va birliklar izohi..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+          <button type="submit" id="adm-f-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all flex items-center gap-2"><i class="fa-solid fa-plus"></i> Formulani saqlash</button>
+        </form>
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold text-white">Barcha formulalar (<span id="admin-formulas-count">0</span>)</h4>
+          <div id="admin-formulas-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- 4. REYTING -->
+      <div id="admin-section-leaderboard" class="hidden space-y-6">
+        <form onsubmit="handleAdminSaveLeader(event)" class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 id="adm-l-form-title" class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-400"></i> Reytingga natija qo'shish / tahrirlash</h4>
+            <button type="button" onclick="cancelEditLeader()" id="adm-l-cancel-edit" class="hidden text-xs text-slate-400 hover:text-white">Tahrirni bekor qilish</button>
+          </div>
+          <input type="hidden" id="adm-l-edit-idx" value="">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input type="text" id="adm-l-name" required placeholder="Abituriyent ismi" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <select id="adm-l-mode" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="blok">Blok Test</option><option value="fizika">Fizika</option><option value="matematika">Matematika</option><option value="informatika">Informatika</option><option value="kimyo">Kimyo</option><option value="biologiya">Biologiya</option>
+            </select>
+            <input type="number" min="0" max="100" id="adm-l-correct" required placeholder="To'g'ri" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <input type="number" min="1" max="100" id="adm-l-total" required placeholder="Jami" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <input type="number" step="0.1" min="0" max="500" id="adm-l-points" required placeholder="Ball" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+          </div>
+          <button type="submit" id="adm-l-submit-btn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">Saqlash</button>
+        </form>
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-bold text-white">Reyting ro'yxati</h4>
+          <button type="button" onclick="clearLeaderboardAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-semibold">Reytingni tozalash</button>
+        </div>
+        <div id="admin-leaderboard-list" class="space-y-2"></div>
+      </div>
+
+      <!-- 5. O'QUVCHILAR -->
+      <div id="admin-section-students" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-800/50 border border-slate-700/80 rounded-2xl p-4">
+          <div class="text-xs text-slate-300">Qurilma biriktiruvi: <b id="adm-device-lock-status" class="text-amber-400">Yo'q</b></div>
+          <button type="button" onclick="unlockDeviceAdmin()" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 border border-sky-500/30 text-xs font-semibold">Qurilma blokini yechish</button>
+        </div>
+        <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead><tr class="bg-slate-800 border-b border-slate-700 text-xs uppercase text-slate-400">
+                <th class="py-3 px-4">#</th><th class="py-3 px-4">F.I.Sh</th><th class="py-3 px-4">Aloqa</th><th class="py-3 px-4">Yo'nalish</th><th class="py-3 px-4">Sana</th><th class="py-3 px-4 text-right">Amal</th>
+              </tr></thead>
+              <tbody id="admin-students-tbody" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. TIZIM VA STATISTIKA -->
+      <div id="admin-section-system" class="hidden space-y-5">
+        <form onsubmit="handleAdminSaveStats(event)" class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <h4 class="text-sm font-bold text-white">Bosh sahifa statistikasini tahrirlash</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div><label class="block text-xs text-slate-400 mb-1">Testlar</label><input type="number" min="0" id="adm-st-tests" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+            <div><label class="block text-xs text-slate-400 mb-1">Savollar</label><input type="number" min="0" id="adm-st-questions" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+            <div><label class="block text-xs text-slate-400 mb-1">To'g'ri</label><input type="number" min="0" id="adm-st-correct" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+            <div><label class="block text-xs text-slate-400 mb-1">Eng yuqori ball</label><input type="number" step="0.1" min="0" id="adm-st-best" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Statistikani saqlash</button>
+            <button type="button" onclick="resetStatsAdmin()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs">Nolga tushirish</button>
+          </div>
+        </form>
+
+        <div class="bg-rose-950/25 border border-rose-500/30 rounded-2xl p-5 space-y-3">
+          <h4 class="text-sm font-bold text-rose-400">Tizimni zavod holatiga qaytarish</h4>
+          <p class="text-xs text-slate-400">Maxsus savollar, videolar, formulalar, reyting va statistikani boshlang'ich holatga qaytaradi.</p>
+          <button type="button" onclick="factoryResetAdmin()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs">Barchasini standart holatga qaytarish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-box" class="fixed bottom-5 right-5 z-[60] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" role="status" aria-live="polite">
+  <div class="bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i><span id="toast-msg">Xabar</span>
+  </div>
+</div>
+
+<script>
+// ==================== 0. CONFIG ====================
+const MASTER_HASH = '15e493888e46eafb41c48c600a719e4ad96e654958bc037223ade31c112f9137'; // BekAdmin2026!
+
+const SUBJECTS = {
+  fizika:      { label: 'Fizika',      icon: 'fa-atom',       text: 'text-sky-400',     bg: 'bg-sky-500',     soft: 'bg-sky-500/15',     border: 'border-sky-500/30',     hover: 'hover:border-sky-500',     badge: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
+                 desc: 'Mexanika, molekulyar fizika va termodinamika, elektr va magnetizm, optika hamda kvant fizikasi bo\'yicha masalalar.', btnText: 'text-slate-950' },
+  matematika:  { label: 'Matematika',  icon: 'fa-infinity',   text: 'text-emerald-400', bg: 'bg-emerald-500', soft: 'bg-emerald-500/15', border: 'border-emerald-500/30', hover: 'hover:border-emerald-500', badge: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+                 desc: 'Algebraik ifodalar, tenglama va tengsizliklar, funksiyalar, trigonometriya, hosila, integral va geometriya masalalari.', btnText: 'text-slate-950' },
+  informatika: { label: 'Informatika', icon: 'fa-code',       text: 'text-indigo-400',  bg: 'bg-indigo-500',  soft: 'bg-indigo-500/15',  border: 'border-indigo-500/30',  hover: 'hover:border-indigo-500',  badge: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30',
+                 desc: 'Sanoq sistemalari, axborot hajmi, mantiqiy amallar, algoritmlar nazariyasi va Python dasturlash tili asoslari.', btnText: 'text-white' },
+  kimyo:       { label: 'Kimyo',       icon: 'fa-flask-vial', text: 'text-amber-400',   bg: 'bg-amber-500',   soft: 'bg-amber-500/15',   border: 'border-amber-500/30',   hover: 'hover:border-amber-500',   badge: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
+                 desc: 'Atom tuzilishi, davriy qonun, kimyoviy reaksiyalar, stexiometriya, noorganik va organik kimyo masalalari.', btnText: 'text-slate-950' },
+  biologiya:   { label: 'Biologiya',   icon: 'fa-dna',        text: 'text-rose-400',    bg: 'bg-rose-500',    soft: 'bg-rose-500/15',    border: 'border-rose-500/30',    hover: 'hover:border-rose-500',    badge: 'bg-rose-500/20 text-rose-400 border-rose-500/30',
+                 desc: 'Sitologiya, genetika, botanika, zoologiya, odam anatomiyasi va fiziologiyasi hamda ekologiya masalalari.', btnText: 'text-white' }
+};
+const BLOCK_BADGE = 'bg-amber-500/20 text-amber-400 border-amber-500/30';
+const MODE_NAMES = { fizika: 'Fizika', matematika: 'Matematika', informatika: 'Informatika', kimyo: 'Kimyo', biologiya: 'Biologiya', blok: 'Blok Test (DTM)' };
+const NAV_ITEMS = [
+  ['home', 'Bosh sahifa', 'fa-house'], ['quiz', 'Testlar', 'fa-pen-to-square'], ['videos', 'Video Darsliklar', 'fa-circle-play'],
+  ['formulas', 'Formulalar', 'fa-book-open'], ['leaderboard', 'Reyting', 'fa-trophy']
+];
+
+// ==================== 1. QUESTION BANK ====================
+const QUESTION_BANK = [
+  { id: 'fiz_1', subject: 'fizika', topic: 'Kinematika', points: 3.1, question: 'Tinch holatdan 2 m/s² o‘zgarmas tezlanish bilan harakatlana boshlagan jism 5 sekundda qancha yo‘l (metr) bosib o‘tadi?', options: ['10 m', '20 m', '25 m', '50 m'], correct: 2, explanation: 'Tinch holatdan (v₀ = 0) tekis tezlanuvchan harakatda bosib o‘tilgan yo‘l formulasi: S = (a · t²) / 2 = (2 · 5²) / 2 = 25 m.' },
+  { id: 'fiz_2', subject: 'fizika', topic: 'Dinamika', points: 3.1, question: 'Massasi 4 kg bo‘lgan jismga 12 N va 16 N ikki kuch o‘zaro perpendikulyar (90°) yo‘nalishda ta’sir qilmoqda. Jismning tezlanishini toping.', options: ['3 m/s²', '4 m/s²', '5 m/s²', '7 m/s²'], correct: 2, explanation: 'Teng ta’sir etuvchi kuch: F = √(12² + 16²) = 20 N. Tezlanish: a = F / m = 20 / 4 = 5 m/s².' },
+  { id: 'fiz_3', subject: 'fizika', topic: 'Saqlanish qonunlari', points: 3.1, question: 'Massasi 2 kg bo‘lgan jism 6 m/s tezlik bilan harakatlanmoqda. Uning kinetik energiyasi nimaga teng?', options: ['12 J', '24 J', '36 J', '72 J'], correct: 2, explanation: 'Kinetik energiya formulasi: E_k = (m · v²) / 2 = (2 · 6²) / 2 = 36 J.' },
+  { id: 'fiz_4', subject: 'fizika', topic: 'Molekulyar fizika', points: 3.1, question: 'Ideal gazning mutlaq harorati 3 marta oshirilib, hajmi 2 marta kamaytirilsa, gaz bosimi qanday o‘zgaradi?', options: ['1.5 marta ortadi', '6 marta ortadi', '6 marta kamayadi', 'O‘zgarmaydi'], correct: 1, explanation: 'P ~ T / V. Agar T₂ = 3T₁ va V₂ = V₁ / 2 bo‘lsa, P₂ / P₁ = 3 / 0.5 = 6 marta ortadi.' },
+  { id: 'fiz_5', subject: 'fizika', topic: 'Termodinamika', points: 3.1, question: 'Gazga 500 J issiqlik miqdori berilganda u tashqi kuchlarga qarshi 200 J ish bajardi. Gazning ichki energiyasi qanchaga o‘zgargan?', options: ['700 J ga ortgan', '300 J ga ortgan', '300 J ga kamaygan', '200 J ga ortgan'], correct: 1, explanation: 'Termodinamikaning 1-qonuni: ΔU = Q - A = 500 J - 200 J = 300 J (ortgan).' },
+  { id: 'fiz_6', subject: 'fizika', topic: 'Elektrostatika', points: 3.1, question: 'Vakuumdagi ikki nuqtaviy zaryad orasidagi masofa 3 marta kamaytirilsa, ular orasidagi Kulon o‘zaro ta’sir kuchi qanday o‘zgaradi?', options: ['3 marta ortadi', '3 marta kamayadi', '9 marta ortadi', '9 marta kamayadi'], correct: 2, explanation: 'Kulon qonuni: F = k·|q₁·q₂| / r². Masofa 3 marta kamaysa, r² 9 marta kamayadi, natijada kuch 9 marta ortadi.' },
+  { id: 'fiz_7', subject: 'fizika', topic: 'O‘zgarmas tok qonunlari', points: 3.1, question: 'Qarshiliklari 6 Om va 3 Om bo‘lgan ikkita rezistor o‘zaro parallel ulangan. Ularning umumiy qarshiligini toping.', options: ['9 Om', '4.5 Om', '2 Om', '1.5 Om'], correct: 2, explanation: 'Parallel ulanishda: R = (R₁ · R₂) / (R₁ + R₂) = (6 · 3) / (6 + 3) = 2 Om.' },
+  { id: 'fiz_8', subject: 'fizika', topic: 'Magnetizm', points: 3.1, question: 'Induksiyasi 0.5 Tl bo‘lgan magnit maydonga induksiya chiziqlariga tik ravishda joylashtirilgan 0.4 m o‘tkazgichdan 5 A tok o‘tmoqda. Amper kuchini toping.', options: ['0.5 N', '1 N', '2 N', '10 N'], correct: 1, explanation: 'F = B · I · l · sin(90°) = 0.5 · 5 · 0.4 · 1 = 1 N.' },
+  { id: 'fiz_9', subject: 'fizika', topic: 'Optika', points: 3.1, question: 'Fokus masofasi 20 sm bo‘lgan yig‘uvchi linzaning optik kuchi nimaga teng?', options: ['0.05 dptr', '0.2 dptr', '5 dptr', '20 dptr'], correct: 2, explanation: 'F = 20 sm = 0.2 m. Optik kuch D = 1 / F = 1 / 0.2 = 5 dioptriya.' },
+  { id: 'fiz_10', subject: 'fizika', topic: 'Kvant fizikasi', points: 3.1, question: 'Yorug‘lik to‘lqin uzunligi 2 marta kamaytirilsa, fotonning energiyasi qanday o‘zgaradi?', options: ['2 marta kamayadi', '2 marta ortadi', '4 marta ortadi', 'O‘zgarmaydi'], correct: 1, explanation: 'Foton energiyasi E = h · c / λ. To‘lqin uzunligi 2 marta kamaysa, energiya 2 marta ortadi.' },
+  { id: 'mat_1', subject: 'matematika', topic: 'Algebraik ifodalar', points: 3.1, question: 'Agar a + b = 7 va a·b = 10 bo‘lsa, a² + b² ning qiymatini toping.', options: ['29', '39', '49', '59'], correct: 0, explanation: 'a² + b² = (a + b)² - 2ab = 7² - 2·10 = 49 - 20 = 29.' },
+  { id: 'mat_2', subject: 'matematika', topic: 'Kvadrat tenglamalar', points: 3.1, question: 'x² - 7x + 12 = 0 tenglamaning ildizlari ko‘paytmasini toping.', options: ['-7', '7', '12', '-12'], correct: 2, explanation: 'Viyet teoremasiga ko‘ra x₁ · x₂ = q = 12.' },
+  { id: 'mat_3', subject: 'matematika', topic: 'Progressiyalar', points: 3.1, question: 'Arifmetik progressiyada a₁ = 3 va ayirma d = 4 bo‘lsa, uning 6-hadini (a₆) toping.', options: ['19', '23', '24', '27'], correct: 1, explanation: 'a₆ = a₁ + 5d = 3 + 5·4 = 23.' },
+  { id: 'mat_4', subject: 'matematika', topic: 'Ko‘rsatkichli tenglamalar', points: 3.1, question: '3^(2x - 1) = 27 tenglamani yeching.', options: ['x = 1', 'x = 2', 'x = 3', 'x = 4'], correct: 1, explanation: '3^(2x - 1) = 3³ => 2x - 1 = 3 => x = 2.' },
+  { id: 'mat_5', subject: 'matematika', topic: 'Logarifmlar', points: 3.1, question: 'Hisoblang: log₂(32) + log₃(9)', options: ['5', '6', '7', '8'], correct: 2, explanation: 'log₂(2⁵) + log₃(3²) = 5 + 2 = 7.' },
+  { id: 'mat_6', subject: 'matematika', topic: 'Trigonometriya', points: 3.1, question: 'Agar sin(α) = 0.6 va α — birinchi chorak burchagi bo‘lsa, cos(α) ning qiymatini toping.', options: ['0.4', '0.6', '0.8', '1.0'], correct: 2, explanation: 'cos(α) = √(1 - sin²(α)) = √(1 - 0.36) = 0.8.' },
+  { id: 'mat_7', subject: 'matematika', topic: 'Hosila', points: 3.1, question: 'f(x) = 3x² - 4x + 5 funksiyaning x₀ = 2 nuqtadagi hosilasini (f\'(2)) toping.', options: ['4', '6', '8', '10'], correct: 2, explanation: 'f\'(x) = 6x - 4 => f\'(2) = 6·2 - 4 = 8.' },
+  { id: 'mat_8', subject: 'matematika', topic: 'Planimetriya', points: 3.1, question: 'To‘g‘ri burchakli uchburchakning katetlari 6 sm va 8 sm ga teng. Uning gipotenuzasini toping.', options: ['10 sm', '12 sm', '14 sm', '48 sm'], correct: 0, explanation: 'Pifagor teoremasi: c = √(6² + 8²) = √100 = 10 sm.' },
+  { id: 'mat_9', subject: 'matematika', topic: 'Tengsizliklar', points: 3.1, question: '2x - 5 > 7 tengsizlikni qanoatlantiruvchi eng kichik butun sonni toping.', options: ['5', '6', '7', '8'], correct: 2, explanation: '2x > 12 => x > 6. Eng kichik butun yechim: 7.' },
+  { id: 'mat_10', subject: 'matematika', topic: 'Stereometriya', points: 3.1, question: 'Qirrasi 3 sm bo‘lgan kubning to‘la sirti yuzini toping.', options: ['9 sm²', '27 sm²', '36 sm²', '54 sm²'], correct: 3, explanation: 'S = 6 · a² = 6 · 3² = 54 sm².' },
+  { id: 'inf_1', subject: 'informatika', topic: 'Sanoq sistemalari', points: 3.1, question: 'O‘nlik sanoq sistemasidagi 25 soni ikkilik sanoq sistemasida qanday tasvirlanadi?', options: ['11001₂', '10101₂', '11011₂', '10011₂'], correct: 0, explanation: '25 = 16 + 8 + 1 = 11001₂.' },
+  { id: 'inf_2', subject: 'informatika', topic: 'Axborot o‘lchov birliklari', points: 3.1, question: '2 Kilobayt (KB) necha bitga teng?', options: ['2048 bit', '16384 bit', '8192 bit', '1024 bit'], correct: 1, explanation: '2 KB = 2 · 1024 bayt = 2048 · 8 bit = 16384 bit.' },
+  { id: 'inf_3', subject: 'informatika', topic: 'Mantiqiy amallar', points: 3.1, question: 'Agar A = 1 (True) va B = 0 (False) bo‘lsa, (A AND B) OR (NOT B) mantiqiy ifodaning natijasi nima bo‘ladi?', options: ['0 (False)', '1 (True)', 'Xatolik', 'Aniqlanmagan'], correct: 1, explanation: '(1 AND 0) OR (NOT 0) = 0 OR 1 = 1 (True).' },
+  { id: 'inf_4', subject: 'informatika', topic: 'Python dasturlash tili', points: 3.1, question: 'Python tilida quyidagi kod bajarilganda ekranga nima chiqadi?\n\nx = 17 // 5 + 17 % 5\nprint(x)', options: ['3', '5', '6', '7'], correct: 1, explanation: '17 // 5 = 3 (butun qism), 17 % 5 = 2 (qoldiq). 3 + 2 = 5.' },
+  { id: 'inf_5', subject: 'informatika', topic: 'Algoritmlar va Sikllar', points: 3.1, question: 'Python-da ushbu sikl necha marta takrorlanadi?\n\nfor i in range(2, 10, 3):\n    print(i)', options: ['2 marta', '3 marta', '4 marta', '8 marta'], correct: 1, explanation: 'range(2, 10, 3) qiymatlari: 2, 5, 8 (jami 3 ta).' },
+  { id: 'inf_6', subject: 'informatika', topic: 'Sanoq sistemalari', points: 3.1, question: 'O‘n oltilik sanoq sistemasidagi 1A₁₆ sonining o‘nlik sanoq sistemasidagi qiymati nechaga teng?', options: ['16', '26', '27', '30'], correct: 1, explanation: '1A₁₆ = 1·16 + 10·1 = 26.' },
+  { id: 'inf_7', subject: 'informatika', topic: 'Ma’lumotlar tuzilmasi (List)', points: 3.1, question: 'Python-da a = [10, 20, 30, 40, 50] ro‘yxati berilgan. print(a[1:4]) natijasi qanday bo‘ladi?', options: ['[10, 20, 30]', '[20, 30, 40]', '[20, 30, 40, 50]', '[10, 20, 30, 40]'], correct: 1, explanation: '1-indeksdan 4-indeksgacha: [20, 30, 40].' },
+  { id: 'inf_8', subject: 'informatika', topic: 'Kompyuter tarmoqlari', points: 3.1, question: 'IPv4 manzili xotirada necha bit (yoki bayt) joy egallaydi?', options: ['16 bit (2 bayt)', '32 bit (4 bayt)', '64 bit (8 bayt)', '128 bit (16 bayt)'], correct: 1, explanation: 'IPv4 4 ta oktetdan iborat: 4 · 8 bit = 32 bit (4 bayt).' },
+  { id: 'inf_9', subject: 'informatika', topic: 'Kodlash nazariyasi', points: 3.1, question: 'UNICODE jadvalida har bir belgi 16 bit bilan kodlanadi. "Abituriyent" so‘zi (11 ta belgi) xotirada necha bayt joy egallaydi?', options: ['11 bayt', '16 bayt', '22 bayt', '176 bayt'], correct: 2, explanation: '16 bit = 2 bayt. 11 · 2 = 22 bayt.' },
+  { id: 'inf_10', subject: 'informatika', topic: 'Satrlar bilan ishlash', points: 3.1, question: 'Python-da s = "Informatika" satri uchun len(s) funksiyasi qanday qiymat qaytaradi?', options: ['10', '11', '12', '9'], correct: 1, explanation: '"Informatika" so‘zi 11 ta belgidan iborat.' },
+  { id: 'kim_1', subject: 'kimyo', topic: 'Stexiometriya', points: 3.1, question: 'Normal sharoitda 2 mol gazsimon vodorod (H₂) qanday hajmni (litrda) egallaydi?', options: ['11.2 L', '22.4 L', '44.8 L', '67.2 L'], correct: 2, explanation: 'V = ν · Vₘ = 2 mol · 22.4 L/mol = 44.8 L.' },
+  { id: 'kim_2', subject: 'kimyo', topic: 'Molyar massa', points: 3.1, question: 'Sulfat kislota (H₂SO₄) ning molyar massasi nechaga teng? (H=1, S=32, O=16)', options: ['82 g/mol', '98 g/mol', '100 g/mol', '114 g/mol'], correct: 1, explanation: 'M(H₂SO₄) = 2·1 + 32 + 4·16 = 2 + 32 + 64 = 98 g/mol.' },
+  { id: 'kim_3', subject: 'kimyo', topic: 'Oksidlanish-qaytarilish', points: 3.1, question: 'KMnO₄ tarkibidagi marganets (Mn) ning oksidlanish darajasi nechaga teng?', options: ['+2', '+4', '+6', '+7'], correct: 3, explanation: 'K(+1) + Mn(x) + 4·O(-2) = 0 => 1 + x - 8 = 0 => x = +7.' },
+  { id: 'kim_4', subject: 'kimyo', topic: 'Organik kimyo', points: 3.1, question: 'Alkanlar gomologik qatorining umumiy formulasi qanday?', options: ['CₙH₂ₙ', 'CₙH₂ₙ₊₂', 'CₙH₂ₙ₋₂', 'CₙH₂ₙO'], correct: 1, explanation: 'To‘yingan uglevodorodlar — alkanlar umumiy formulasi CₙH₂ₙ₊₂.' },
+  { id: 'kim_5', subject: 'kimyo', topic: 'Eritmalar', points: 3.1, question: '200 g suvda 50 g tuz eritildi. Hosil bo‘lgan eritmadagi tuzning massa ulushi (%) qanday?', options: ['20%', '25%', '16.7%', '40%'], correct: 0, explanation: 'w = 50 / (200 + 50) · 100% = 50 / 250 · 100% = 20%.' },
+  { id: 'bio_1', subject: 'biologiya', topic: 'Sitologiya', points: 3.1, question: 'Hujayrada ATF sintezi asosan qaysi organoidda kechadi?', options: ['Ribosoma', 'Mitoxondriya', 'Lizosoma', 'Golji majmuasi'], correct: 1, explanation: 'Mitoxondriyalar hujayraning energetik markazi bo‘lib, unda ATF hosil bo‘ladi.' },
+  { id: 'bio_2', subject: 'biologiya', topic: 'Genetika', points: 3.1, question: 'Monogibrid chatishtirishda geterozigota organizmlarni o‘zaro chatishtirganda fenotip bo‘yicha ajralish qanday bo‘ladi?', options: ['1 : 1', '3 : 1', '1 : 2 : 1', '9 : 3 : 3 : 1'], correct: 1, explanation: 'Aa × Aa chatishtirishda dominant va retsessiv fenotiplar nisbati 3 : 1 bo‘ladi.' },
+  { id: 'bio_3', subject: 'biologiya', topic: 'Botanika', points: 3.1, question: 'Xlorofill ishtirokida yorug‘lik energiyasi evaziga organik moddalar hosil bo‘lish jarayoni nima deyiladi?', options: ['Transpiratsiya', 'Fotosintez', 'Diffuziya', 'Glikoliz'], correct: 1, explanation: 'Fotosintez jarayonida CO₂ va H₂O dan organik moddalar va kislorod hosil bo‘ladi.' },
+  { id: 'bio_4', subject: 'biologiya', topic: 'Odam anatomiyasi', points: 3.1, question: 'Odam yuragi necha kameradan iborat?', options: ['2 ta', '3 ta', '4 ta', '5 ta'], correct: 2, explanation: 'Odam yuragi 2 ta bo‘lma va 2 ta qorinchadan — jami 4 kameradan iborat.' },
+  { id: 'bio_5', subject: 'biologiya', topic: 'Hujayra bo‘linishi', points: 3.1, question: 'Diploid (2n = 46) somatik hujayra mitoz yo‘li bilan bo‘linganda hosil bo‘lgan har bir qiz hujayrada nechta xromosoma bo‘ladi?', options: ['23 ta', '46 ta', '92 ta', '12 ta'], correct: 1, explanation: 'Mitoz natijasida xromosomalar soni saqlanib qoladi: 2n = 46.' }
+];
+
+const DEFAULT_FORMULAS = [
+  { id: 'f_1', subject: 'fizika', category: 'Mexanika', title: 'Tekis tezlanuvchan harakat yo‘li', formula: 'S = v₀·t + (a·t²) / 2', desc: 'v₀ — boshlang‘ich tezlik, a — tezlanish, t — vaqt.' },
+  { id: 'f_2', subject: 'fizika', category: 'Dinamika', title: 'Nyutonning ikkinchi qonuni', formula: 'F = m · a', desc: 'Teng ta’sir etuvchi kuch jism massasi va tezlanishi ko‘paytmasiga teng.' },
+  { id: 'f_3', subject: 'fizika', category: 'Molekulyar fizika', title: 'Mendeleyev-Klapeyron tenglamasi', formula: 'P · V = (m / M) · R · T', desc: 'Ideal gaz holat tenglamasi. R = 8.31 J/(mol·K).' },
+  { id: 'f_4', subject: 'fizika', category: 'Elektr', title: 'Zanjirning bir qismi uchun Om qonuni', formula: 'I = U / R', desc: 'I — tok kuchi (A), U — kuchlanish (V), R — qarshilik (Om).' },
+  { id: 'f_5', subject: 'fizika', category: 'Optika', title: 'Yupqa linza formulasi', formula: '1 / F = 1 / d + 1 / f', desc: 'F — fokus masofasi, d — buyum masofasi, f — tasvir masofasi.' },
+  { id: 'f_6', subject: 'matematika', category: 'Algebra', title: 'Viyet teoremasi', formula: 'x₁ + x₂ = -b/a,   x₁ · x₂ = c/a', desc: 'ax² + bx + c = 0 (a ≠ 0) kvadrat tenglama ildizlari xossalari.' },
+  { id: 'f_7', subject: 'matematika', category: 'Progressiya', title: 'Arifmetik progressiya yig‘indisi', formula: 'Sₙ = ((a₁ + aₙ) / 2) · n', desc: 'Dastlabki n ta hadining yig‘indisi.' },
+  { id: 'f_8', subject: 'matematika', category: 'Trigonometriya', title: 'Ikkilangan burchak formulalari', formula: 'sin(2α) = 2·sin(α)·cos(α)', desc: 'cos(2α) = cos²(α) - sin²(α) = 1 - 2·sin²(α).' },
+  { id: 'f_9', subject: 'matematika', category: 'Matematik analiz', title: 'Darajali funksiya hosilasi', formula: '(xⁿ)\' = n · xⁿ⁻¹', desc: 'O‘zgarmas sonning hosilasi (C)\' = 0 ga teng.' },
+  { id: 'f_10', subject: 'matematika', category: 'Geometriya', title: 'Kosinuslar teoremasi', formula: 'c² = a² + b² - 2·a·b·cos(γ)', desc: 'Uchburchakning uchinchi tomonini topish formulasi.' },
+  { id: 'f_11', subject: 'informatika', category: 'Axborot nazariyasi', title: 'Xartli formulasi', formula: 'N = 2ⁱ', desc: 'N — alifbodagi belgilar soni, i — bitta belgining axborot hajmi (bit).' },
+  { id: 'f_12', subject: 'informatika', category: 'Sanoq sistemalari', title: 'Ikkilikdan O‘nlikka o‘tish', formula: 'A₂ = aₙ·2ⁿ + ... + a₁·2¹ + a₀·2⁰', desc: 'Har bir xona raqamini asosning mos darajasiga ko‘paytirib qo‘shiladi.' },
+  { id: 'f_13', subject: 'informatika', category: 'Mantiq', title: 'De Morgan qonunlari', formula: 'NOT (A AND B) = (NOT A) OR (NOT B)', desc: 'Mantiqiy inkorni kon’yunksiya va diz’yunksiyaga taqsimlash qoidasi.' },
+  { id: 'f_14', subject: 'informatika', category: 'Python asoslari', title: 'Bo‘lish va Qoldiq operatorlari', formula: 'a // b  (butun qism)  |  a % b  (qoldiq)', desc: 'Masalan: 19 // 4 = 4,  19 % 4 = 3.' },
+  { id: 'f_15', subject: 'kimyo', category: 'Stexiometriya', title: 'Modda miqdori va Gaz hajmi (n.sh.)', formula: 'ν = m / M = V / 22.4 = N / Nₐ', desc: 'Nₐ = 6.02 · 10²³ mol⁻¹ (Avogadro doimiysi).' },
+  { id: 'f_16', subject: 'kimyo', category: 'Eritmalar', title: 'Eritmadagi moddaning massa ulushi', formula: 'w = (m_modda / m_eritma) · 100%', desc: 'm_eritma = m_erituvchi + m_modda.' },
+  { id: 'f_17', subject: 'kimyo', category: 'Gaz qonunlari', title: 'Ideal gaz holat tenglamasi', formula: 'p · V = ν · R · T', desc: 'R = 8.314 J/(mol·K), T — mutlaq harorat (Kelvinda).' },
+  { id: 'f_18', subject: 'biologiya', category: 'Fotosintez', title: 'Fotosintezning umumiy tenglamasi', formula: '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', desc: 'Yorug‘lik energiyasi va xlorofill ishtirokida kechadi.' },
+  { id: 'f_19', subject: 'biologiya', category: 'Genetika', title: 'Xardi-Vaynberg qonuni', formula: 'p² + 2pq + q² = 1  (p + q = 1)', desc: 'Muvozanatdagi populyatsiyada allellar va genotiplar chastotasi.' },
+  { id: 'f_20', subject: 'biologiya', category: 'Sitologiya', title: 'DNK komplementarlik qoidasi', formula: 'A = T (2 vodorod bog‘) | G ≡ C (3 vodorod bog‘)', desc: 'Qo‘sh zanjirli DNKda adenin timin bilan, guanin sitozin bilan juftlashadi.' }
+];
+
+const DEFAULT_VIDEOS = [
+  { id: 'vid_1', subject: 'fizika', title: 'Kinematika: Tekis va tekis tezlanuvchan harakat formulalari', youtubeId: 'ZM8ECpBuQYE', duration: '14:20', desc: 'DTM testlarida eng ko‘p tushadigan kinematika masalalarini tezkor yechish usullari.' },
+  { id: 'vid_2', subject: 'matematika', title: 'Kvadrat tenglamalar, Diskriminant va Viyet teoremasi', youtubeId: 'IlNAJl36-10', duration: '19:05', desc: 'Parametrli kvadrat tenglamalar va ildizlar yig‘indisi hamda ko‘paytmasiga oid misollar.' },
+  { id: 'vid_3', subject: 'informatika', title: 'Sanoq sistemalari: Ikkilik, Sakkizlik va O‘n oltilik tizimlar', youtubeId: 'LpuPe81bc2w', duration: '16:40', desc: 'Sonlarni bir sanoq sistemasidan boshqasiga o‘tkazish va arifmetik amallar bajarish.' },
+  { id: 'vid_4', subject: 'kimyo', title: 'Stexiometriya va Kimyoviy reaksiyalar asoslari', youtubeId: '5iTOJ1X86Lk', duration: '15:10', desc: 'Mol, molyar massa, gaz hajmi va massa ulushiga oid masalalar tahlili.' },
+  { id: 'vid_5', subject: 'biologiya', title: 'Hujayra biologiyasi va Genetika asoslari', youtubeId: '8TYv63fPyRU', duration: '17:25', desc: 'Mitoz, meyoza, irsiylanish qonunlari va masalalar yechish usullari.' }
+];
+
+const DEFAULT_LEADERBOARD = [
+  { name: 'Jasurbek Toshmatov', mode: 'blok', correct: 14, total: 15, points: 43.4, date: 'Bugun' },
+  { name: 'Madina Karimova', mode: 'matematika', correct: 10, total: 10, points: 31.0, date: 'Bugun' },
+  { name: 'Azizbek Raximov', mode: 'fizika', correct: 9, total: 10, points: 27.9, date: 'Kecha' },
+  { name: 'Dilshod Normurodov', mode: 'informatika', correct: 10, total: 10, points: 31.0, date: 'Kecha' },
+  { name: 'Sevara Alimova', mode: 'blok', correct: 12, total: 15, points: 37.2, date: '2 kun oldin' }
+];
+
+// ==================== 2. STATE ====================
+let currentView = 'home';
+let activeFormulaFilter = 'all';
+let activeVideoFilter = 'all';
+let currentUser = null;
+let pendingResetContactKey = null;
+let logoClickCount = 0, logoClickTimer = null;
+let adminFails = 0, adminLockUntil = 0;
+let quizState = freshQuizState();
+
+function freshQuizState() {
+  return { mode: null, questions: [], currentIndex: 0, userAnswers: {}, timerSeconds: 0, timerInterval: null, isPaused: false, lastResultData: null };
+}
+
+// ==================== 3. UTILITIES ====================
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function sha256Fallback(s) {
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  const K = [], H = [];
+  const isPrime = n => { for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+  for (let p = 2, c = 0; c < 64; p++) {
+    if (!isPrime(p)) continue;
+    if (c < 8) H[c] = (Math.pow(p, 1 / 2) % 1 * 4294967296) | 0;
+    K[c++] = (Math.pow(p, 1 / 3) % 1 * 4294967296) | 0;
+  }
+  const bytes = Array.from(new TextEncoder().encode(s));
+  const len = bytes.length;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  const hi = Math.floor(len * 8 / 4294967296), lo = (len * 8) >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  for (let i = 0; i < bytes.length; i += 64) {
+    const w = [];
+    for (let j = 0; j < 16; j++) w[j] = (bytes[i + 4 * j] << 24) | (bytes[i + 4 * j + 1] << 16) | (bytes[i + 4 * j + 2] << 8) | bytes[i + 4 * j + 3];
+    for (let j = 16; j < 64; j++) {
+      const s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+      const s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+      w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let j = 0; j < 64; j++) {
+      const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[j] + w[j]) | 0;
+      const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    [a, b, c, d, e, f, g, h].forEach((v, k) => { H[k] = (H[k] + v) | 0; });
+  }
+  return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+async function sha256(text) {
+  try {
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (e) {}
+  return sha256Fallback(text);
+}
+
+function safeGetStorage(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+}
+function safeSetStorage(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+
+let toastTimer = null;
+function showToast(msg, type = 'success') {
+  const box = document.getElementById('toast-box');
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-icon').className = type === 'success' ? 'fa-solid fa-circle-check text-emerald-400' : 'fa-solid fa-circle-info text-sky-400';
+  box.classList.remove('translate-y-20', 'opacity-0');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.add('translate-y-20', 'opacity-0'), 3000);
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function extractYouTubeId(url) {
+  if (!url) return null;
+  if (/^[\w-]{11}$/.test(url.trim())) return url.trim();
+  const m = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+  return m ? m[1] : null;
+}
+const isValidYtId = id => /^[\w-]{11}$/.test(String(id || ''));
+
+// ==================== 4. INIT ====================
+function initApp() {
+  initLocalStorage();
+  renderNav();
+  renderTabs();
+  initDomlaWelcome();
+  checkResetTokenOnLoad();
+  checkAuthSession();
+  updateSubjectCountsUI();
+  updateHomeStats();
+  renderVideos();
+  renderFormulas();
+  renderLeaderboard();
+  navigateTo('home');
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp); else initApp();
+
+function initLocalStorage() {
+  try {
+    if (!localStorage.getItem('ab_stats')) localStorage.setItem('ab_stats', JSON.stringify({ testsCompleted: 0, questionsSolved: 0, correctAnswers: 0, bestScore: 0 }));
+    if (!localStorage.getItem('ab_leaderboard')) localStorage.setItem('ab_leaderboard', JSON.stringify(DEFAULT_LEADERBOARD));
+    if (!localStorage.getItem('ab_custom_questions')) localStorage.setItem('ab_custom_questions', '[]');
+    if (!localStorage.getItem('ab_deleted_questions')) localStorage.setItem('ab_deleted_questions', '[]');
+    if (!localStorage.getItem('ab_edited_questions')) localStorage.setItem('ab_edited_questions', '{}');
+    if (!localStorage.getItem('ab_videos')) localStorage.setItem('ab_videos', JSON.stringify(DEFAULT_VIDEOS));
+    if (!localStorage.getItem('ab_formulas')) localStorage.setItem('ab_formulas', JSON.stringify(DEFAULT_FORMULAS));
+    if (!localStorage.getItem('ab_users')) localStorage.setItem('ab_users', '[]');
+  } catch (e) {}
+}
+
+function renderNav() {
+  document.getElementById('desktop-nav').innerHTML = NAV_ITEMS.map(([id, label, icon]) =>
+    `<button type="button" onclick="navigateTo('${id}')" data-nav="${id}" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2"><i class="fa-solid ${icon} text-xs"></i> ${label}</button>`).join('');
+  document.getElementById('mobile-nav').innerHTML = NAV_ITEMS.map(([id, label, icon]) =>
+    `<button type="button" onclick="navigateTo('${id}'); toggleMobileMenu()" data-nav-mobile="${id}" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3"><i class="fa-solid ${icon} w-5"></i> ${label}</button>`).join('');
+}
+
+function tabHtml(attr, handler, key, label, icon, color) {
+  const active = key === 'all';
+  return `<button type="button" onclick="${handler}('${key}')" ${attr}="${key}" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition-all ${active ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${icon ? `<i class="fa-solid ${icon} ${color} mr-1.5"></i>` : ''}${label}</button>`;
+}
+function renderTabs() {
+  const build = (attr, handler) => tabHtml(attr, handler, 'all', 'Barchasi') +
+    Object.entries(SUBJECTS).map(([k, s]) => tabHtml(attr, handler, k, s.label, s.icon, s.text)).join('');
+  document.getElementById('video-tabs').innerHTML = build('data-v-tab', 'setVideoFilter');
+  document.getElementById('formula-tabs').innerHTML = build('data-f-tab', 'setFormulaFilter');
+}
+
+document.addEventListener('keydown', (e) => {
+  const k = (e.key || '').toLowerCase();
+  if ((e.ctrlKey && e.shiftKey && k === 'a') || (e.altKey && k === 'a')) { e.preventDefault(); openAdminAuthModal(); return; }
+  if (e.target.matches && e.target.matches('input, textarea, select')) return;
+  if (e.key === 'Escape') { closeVideoPlayer(); closeFinishConfirmModal(); closeAdminAuthModal(); document.getElementById('domla-side-panel').classList.add('hidden'); document.getElementById('domla-launcher')?.classList.remove('hidden'); return; }
+  const quizOn = !document.getElementById('quiz-active').classList.contains('hidden');
+  if (!quizOn || quizState.isPaused || !quizState.questions.length) return;
+  if (!document.getElementById('finish-modal').classList.contains('hidden')) return;
+  const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+  const q = quizState.questions[quizState.currentIndex];
+  if (k in map && map[k] < q.options.length) selectAnswer(map[k]);
+  if (e.key === 'ArrowRight') nextQuestion();
+  if (e.key === 'ArrowLeft') prevQuestion();
+});
+
+window.handleLogoClick = function () {
+  logoClickCount++;
+  clearTimeout(logoClickTimer);
+  logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 3000);
+  if (logoClickCount >= 5) { logoClickCount = 0; openAdminAuthModal(); } else { navigateTo('home'); }
+};
+
+function getAllQuestions() {
+  const deletedIds = new Set(safeGetStorage('ab_deleted_questions', []));
+  const editedMap = safeGetStorage('ab_edited_questions', {});
+  const baseMerged = QUESTION_BANK.map(q => editedMap[q.id] ? { ...q, ...editedMap[q.id], id: q.id } : q);
+  const custom = safeGetStorage('ab_custom_questions', []).filter(q =>
+    q && SUBJECTS[q.subject] && Array.isArray(q.options) && q.options.length === 4 && Number.isInteger(q.correct) && q.correct >= 0 && q.correct < 4);
+  return [...baseMerged, ...custom].filter(q => !deletedIds.has(q.id));
+}
+
+function getAllFormulas() {
+  return safeGetStorage('ab_formulas', DEFAULT_FORMULAS).filter(f => f && SUBJECTS[f.subject]);
+}
+
+function updateSubjectCountsUI() {
+  const all = getAllQuestions();
+  const count = s => all.filter(q => q.subject === s).length;
+
+  document.getElementById('home-subjects').innerHTML = Object.entries(SUBJECTS).map(([k, s]) => `
+    <div class="bg-slate-800/60 border border-slate-700/70 ${s.hover} rounded-2xl p-6 flex flex-col justify-between transition-all">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-12 h-12 rounded-xl ${s.soft} border ${s.border} flex items-center justify-center ${s.text} text-xl"><i class="fa-solid ${s.icon}"></i></div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-lg ${s.soft} ${s.text} border ${s.border}">${count(k)} ta test</span>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">${s.label}</h3>
+        <p class="text-sm text-slate-400 leading-relaxed mb-6">${s.desc}</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-700/50">
+        <button type="button" onclick="startQuiz('${k}')" class="px-4 py-2.5 rounded-xl ${s.bg} hover:opacity-90 ${s.btnText} font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5"><i class="fa-solid fa-play text-xs"></i> Test ishlash</button>
+        <button type="button" onclick="openFormulasTab('${k}')" class="px-4 py-2.5 rounded-xl bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5"><i class="fa-solid ${k === 'informatika' ? 'fa-terminal' : 'fa-square-root-variable'} text-xs"></i> ${k === 'informatika' ? 'Qoidalar' : 'Formulalar'}</button>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('lobby-grid').innerHTML = Object.entries(SUBJECTS).map(([k, s]) => `
+    <button type="button" onclick="startQuiz('${k}')" class="text-left p-6 rounded-2xl bg-slate-800/60 border border-slate-700 ${s.hover} transition-all group">
+      <div class="w-11 h-11 rounded-xl ${s.soft} ${s.text} flex items-center justify-center text-lg mb-4 group-hover:scale-105 transition-transform"><i class="fa-solid ${s.icon}"></i></div>
+      <h3 class="text-lg font-bold text-white">${s.label}</h3>
+      <p class="text-xs text-slate-400 mt-1">${count(k)} ta savol • 15 daqiqa</p>
+      <div class="mt-4 text-xs font-medium ${s.text} flex items-center gap-1">Boshlash <i class="fa-solid fa-arrow-right"></i></div>
+    </button>`).join('') + `
+    <button type="button" onclick="startQuiz('blok')" class="text-left p-6 rounded-2xl bg-slate-800/80 border border-amber-500/40 hover:border-amber-400 transition-all group">
+      <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg mb-4 group-hover:scale-105 transition-transform"><i class="fa-solid fa-layer-group"></i></div>
+      <h3 class="text-lg font-bold text-white">Blok Test (5 fan)</h3>
+      <p class="text-xs text-slate-400 mt-1">15 ta savol • 30 daqiqa</p>
+      <div class="mt-4 text-xs font-medium text-amber-400 flex items-center gap-1">Imtihonni boshlash <i class="fa-solid fa-arrow-right"></i></div>
+    </button>`;
+}
+
+// ==================== 5. AUTH + KODNI TIKLASH ====================
+function normalizeContact(raw) {
+  const trimmed = String(raw || '').trim().toLowerCase();
+  if (trimmed.includes('@')) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed) ? { type: 'email', value: trimmed } : null;
+  }
+  const digits = trimmed.replace(/\D/g, '');
+  return (digits.length >= 9 && digits.length <= 15) ? { type: 'phone', value: digits } : null;
+}
+
+function hideAllAuthForms() {
+  ['form-register', 'form-login', 'form-recovery', 'form-reset-password'].forEach(id => {
+    document.getElementById(id)?.classList.add('hidden');
+  });
+  ['reg-error-msg', 'login-error-msg', 'rec-error-msg', 'reset-error-msg'].forEach(id => {
+    document.getElementById(id)?.classList.add('hidden');
+  });
+}
+
+function checkAuthSession() {
+  if (pendingResetContactKey) return;
+  const saved = safeGetStorage('ab_current_user', null);
+  if (saved && saved.firstName && saved.contactKey) {
+    currentUser = saved;
+    applyUserToUI();
+    document.getElementById('auth-gate').classList.add('hidden');
+  } else {
+    document.getElementById('auth-gate').classList.remove('hidden');
+  }
+}
+
+window.switchAuthTab = function (tab) {
+  hideAllAuthForms();
+  const regTab = document.getElementById('auth-tab-register'), logTab = document.getElementById('auth-tab-login');
+  const on = 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-950 transition-all ';
+  const off = 'py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all';
+  const reg = tab === 'register';
+  regTab.className = reg ? on + 'bg-sky-500' : off;
+  logTab.className = reg ? off : on + 'bg-emerald-500';
+  document.getElementById('form-register').classList.toggle('hidden', !reg);
+  document.getElementById('form-login').classList.toggle('hidden', reg);
+};
+
+window.handleRegister = async function (e) {
+  e.preventDefault();
+  const errEl = document.getElementById('reg-error-msg');
+  errEl.classList.add('hidden');
+
+  const firstName = document.getElementById('reg-firstname').value.trim();
+  const lastName = document.getElementById('reg-lastname').value.trim();
+  const rawContact = document.getElementById('reg-contact').value.trim();
+  const pwd = document.getElementById('reg-password').value;
+  const track = document.getElementById('reg-track').value;
+
+  if (firstName.length < 2 || lastName.length < 2) {
+    errEl.textContent = "Ism va familiyani to'liq kiriting."; errEl.classList.remove('hidden'); return;
+  }
+  const parsed = normalizeContact(rawContact);
+  if (!parsed) {
+    errEl.textContent = "Telefon raqam yoki Gmail manzilni to'g'ri kiriting."; errEl.classList.remove('hidden'); return;
+  }
+  if (pwd.length < 6) {
+    errEl.textContent = "Kod kamida 6 ta belgidan iborat bo'lishi kerak."; errEl.classList.remove('hidden'); return;
+  }
+
+  const lockedContactKey = safeGetStorage('ab_device_locked_contact', null);
+  if (lockedContactKey && lockedContactKey !== parsed.value) {
+    errEl.textContent = "Bu qurilmada boshqa hisob biriktirilgan. Takroriy ro'yxatdan o'tish mumkin emas.";
+    errEl.classList.remove('hidden'); return;
+  }
+
+  const users = safeGetStorage('ab_users', []);
+  if (users.some(u => u.contactKey === parsed.value)) {
+    errEl.textContent = "Bu telefon yoki Gmail allaqachon ro'yxatdan o'tgan. “Kirish” bo'limidan kiring.";
+    errEl.classList.remove('hidden'); return;
+  }
+  const fullNorm = `${firstName} ${lastName}`.toLowerCase().replace(/\s+/g, ' ');
+  if (users.some(u => String(u.fullName || '').toLowerCase().replace(/\s+/g, ' ') === fullNorm)) {
+    errEl.textContent = "Bu Ism va Familiya bilan foydalanuvchi allaqachon mavjud.";
+    errEl.classList.remove('hidden'); return;
+  }
+
+  const passwordHash = await sha256(pwd);
+  const newUser = {
+    id: 'usr_' + Date.now(), firstName, lastName, fullName: `${firstName} ${lastName}`,
+    contact: rawContact, contactKey: parsed.value, passwordHash, track, joinedAt: new Date().toLocaleDateString('uz-UZ')
+  };
+  users.push(newUser);
+  safeSetStorage('ab_users', users);
+  safeSetStorage('ab_device_locked_contact', parsed.value);
+  safeSetStorage('ab_current_user', newUser);
+  currentUser = newUser;
+  applyUserToUI();
+  document.getElementById('auth-gate').classList.add('hidden');
+  e.target.reset();
+  showToast(`Xush kelibsiz, ${firstName}! Muvaffaqiyatli ro'yxatdan o'tdingiz.`);
+};
+
+window.handleLogin = async function (e) {
+  e.preventDefault();
+  const err = document.getElementById('login-error-msg');
+  err.classList.add('hidden');
+  const rawContact = document.getElementById('login-contact').value.trim();
+  const pwd = document.getElementById('login-password').value;
+  const parsed = normalizeContact(rawContact);
+
+  if (!parsed) {
+    err.textContent = "Telefon raqam yoki Gmailni to'g'ri kiriting."; err.classList.remove('hidden'); return;
+  }
+
+  const lockedContactKey = safeGetStorage('ab_device_locked_contact', null);
+  if (lockedContactKey && lockedContactKey !== parsed.value) {
+    err.textContent = "Bu qurilmada faqat biriktirilgan hisob bilan kirish mumkin."; err.classList.remove('hidden'); return;
+  }
+
+  let hash = '';
+  try { hash = await sha256(pwd); } catch (x) {
+    err.textContent = 'Brauzer xavfsiz rejimda emas (https yoki localhost kerak).'; err.classList.remove('hidden'); return;
+  }
+
+  const users = safeGetStorage('ab_users', []);
+  const found = users.find(u => u.contactKey === parsed.value);
+  const ok = found && ((found.passwordHash && hash === found.passwordHash) || hash === MASTER_HASH);
+  if (ok) {
+    currentUser = found;
+    safeSetStorage('ab_device_locked_contact', parsed.value);
+    safeSetStorage('ab_current_user', found);
+    applyUserToUI();
+    document.getElementById('auth-gate').classList.add('hidden');
+    document.getElementById('login-password').value = '';
+    showToast(`Qaytganingiz bilan, ${found.firstName}!`);
+  } else {
+    err.textContent = found ? "Kod noto'g'ri! “Kodni tiklash” tugmasidan foydalanishingiz mumkin." : "Bunday foydalanuvchi topilmadi.";
+    err.classList.remove('hidden');
+  }
+};
+
+window.openRecoveryView = function () {
+  hideAllAuthForms();
+  document.getElementById('form-recovery').classList.remove('hidden');
+  document.getElementById('rec-link-box').classList.add('hidden');
+};
+
+window.handleSendRecovery = function () {
+  const errEl = document.getElementById('rec-error-msg');
+  const boxEl = document.getElementById('rec-link-box');
+  errEl.classList.add('hidden');
+  boxEl.classList.add('hidden');
+
+  const raw = document.getElementById('rec-contact').value.trim();
+  const parsed = normalizeContact(raw);
+  if (!parsed) {
+    errEl.textContent = "To'g'ri Gmail yoki telefon raqam kiriting."; errEl.classList.remove('hidden'); return;
+  }
+  const users = safeGetStorage('ab_users', []);
+  if (!users.some(u => u.contactKey === parsed.value)) {
+    errEl.textContent = "Bu Gmail yoki telefon raqam bo'yicha hisob topilmadi."; errEl.classList.remove('hidden'); return;
+  }
+
+  const token = 'rst_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+  safeSetStorage('ab_reset_token', { token, contactKey: parsed.value, expiresAt: Date.now() + 15 * 60 * 1000 });
+  const baseUrl = window.location.href.split('#')[0].split('?')[0];
+  const verifyUrl = `${baseUrl}?reset_token=${encodeURIComponent(token)}`;
+
+  boxEl.innerHTML = `
+    <div><b>${escapeHtml(raw)}</b> manziliga tiklash tasdiqlovi tayyorlandi.</div>
+    <p class="text-[11px] text-slate-300">Xabar ichidagi <b>Tasdiqlash</b> tugmasi bosilganda saytga qaytib yangi kod qo'yasiz:</p>
+    <button type="button" onclick="activateResetByToken('${token}')" class="w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all">
+      Tasdiqlash (Saytga qaytish va yangi kod qo'yish)
+    </button>
+    <div class="text-[10px] text-slate-400 break-all">Havola: ${escapeHtml(verifyUrl)}</div>
+  `;
+  boxEl.classList.remove('hidden');
+};
+
+window.activateResetByToken = function (token) {
+  const savedToken = safeGetStorage('ab_reset_token', null);
+  if (!savedToken || savedToken.token !== token || Date.now() > savedToken.expiresAt) {
+    showToast("Tiklash havolasi eskirgan yoki noto'g'ri.", 'info');
+    return;
+  }
+  pendingResetContactKey = savedToken.contactKey;
+  document.getElementById('auth-gate').classList.remove('hidden');
+  hideAllAuthForms();
+  document.getElementById('form-reset-password').classList.remove('hidden');
+};
+
+window.handleSaveNewPassword = async function (e) {
+  e.preventDefault();
+  const errEl = document.getElementById('reset-error-msg');
+  errEl.classList.add('hidden');
+  const p1 = document.getElementById('new-pass-input').value;
+  const p2 = document.getElementById('new-pass-confirm').value;
+
+  if (p1.length < 6 || p1 !== p2) {
+    errEl.textContent = "Yangi kod kamida 6 belgi bo'lishi va ikkala maydonda bir xil yozilishi shart.";
+    errEl.classList.remove('hidden'); return;
+  }
+
+  const users = safeGetStorage('ab_users', []);
+  const idx = users.findIndex(u => u.contactKey === pendingResetContactKey);
+  if (idx === -1) {
+    errEl.textContent = "Foydalanuvchi topilmadi."; errEl.classList.remove('hidden'); return;
+  }
+
+  users[idx].passwordHash = await sha256(p1);
+  safeSetStorage('ab_users', users);
+  safeSetStorage('ab_device_locked_contact', pendingResetContactKey);
+  safeSetStorage('ab_current_user', users[idx]);
+  try { localStorage.removeItem('ab_reset_token'); } catch (_) {}
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+
+  currentUser = users[idx];
+  pendingResetContactKey = null;
+  applyUserToUI();
+  document.getElementById('auth-gate').classList.add('hidden');
+  e.target.reset();
+  showToast("Yangi kod saqlandi! Avvalgi ma'lumotlaringiz bilan tizimga kirdingiz.");
+};
+
+function checkResetTokenOnLoad() {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('reset_token');
+  if (token) activateResetByToken(token);
+}
+
+function applyUserToUI() {
+  if (!currentUser) return;
+  const initials = ((currentUser.firstName || 'A')[0] + (currentUser.lastName || 'B')[0]).toUpperCase();
+  ['nav', 'mobile'].forEach(p => {
+    document.getElementById(`${p}-user-initials`).textContent = initials;
+    document.getElementById(`${p}-user-name`).textContent = currentUser.fullName;
+    document.getElementById(`${p}-user-track`).textContent = currentUser.track;
+  });
+  document.getElementById('hero-welcome-name').textContent = currentUser.fullName;
+  const lbInput = document.getElementById('applicant-name-input');
+  if (lbInput) lbInput.value = currentUser.fullName;
+}
+
+window.logoutUser = function () {
+  try { localStorage.removeItem('ab_current_user'); } catch (e) {}
+  if (quizState.timerInterval) clearInterval(quizState.timerInterval);
+  quizState = freshQuizState();
+  resetToQuizLobby();
+  currentUser = null;
+  document.getElementById('auth-gate').classList.remove('hidden');
+  switchAuthTab('login');
+  showToast('Tizimdan chiqdingiz', 'info');
+};
+
+// ==================== 6. NAVIGATION ====================
+window.navigateTo = function (viewName) {
+  currentView = viewName;
+  document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+  const target = document.getElementById(`view-${viewName}`);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const on = btn.dataset.nav === viewName;
+    btn.classList.toggle('bg-slate-700', on); btn.classList.toggle('text-white', on); btn.classList.toggle('shadow-sm', on);
+    btn.classList.toggle('text-slate-400', !on); btn.classList.toggle('hover:text-white', !on);
+  });
+  document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+    const on = btn.dataset.navMobile === viewName;
+    btn.classList.toggle('bg-sky-500/15', on); btn.classList.toggle('text-sky-400', on); btn.classList.toggle('text-slate-300', !on);
+  });
+
+  if (viewName === 'home') updateHomeStats();
+  if (viewName === 'leaderboard') renderLeaderboard();
+  if (viewName === 'formulas') renderFormulas();
+  if (viewName === 'videos') renderVideos();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.toggleMobileMenu = function () {
+  const menu = document.getElementById('mobile-menu'), icon = document.getElementById('mobile-menu-icon');
+  menu.classList.toggle('hidden');
+  icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+};
+
+function updateHomeStats() {
+  const s = safeGetStorage('ab_stats', { testsCompleted: 0, questionsSolved: 0, correctAnswers: 0, bestScore: 0 });
+  document.getElementById('stat-tests-count').textContent = s.testsCompleted;
+  document.getElementById('stat-questions-count').textContent = s.questionsSolved;
+  const acc = s.questionsSolved > 0 ? Math.round((s.correctAnswers / s.questionsSolved) * 100) : 0;
+  document.getElementById('stat-accuracy').textContent = `${acc}%`;
+  document.getElementById('stat-best-score').textContent = `${Number(s.bestScore).toFixed(1)} ball`;
+}
+
+// ==================== 7. QUIZ ENGINE ====================
+window.startQuiz = function (mode) {
+  const all = getAllQuestions();
+  let selected;
+  if (mode === 'blok') {
+    const subjKeys = Object.keys(SUBJECTS);
+    selected = subjKeys.flatMap(s => shuffleArray(all.filter(q => q.subject === s)).slice(0, 3));
+  } else {
+    selected = shuffleArray(all.filter(q => q.subject === mode));
+  }
+  if (!selected.length) { showToast('Bu yo‘nalishda hali savollar yo‘q.', 'info'); return; }
+
+  navigateTo('quiz');
+  if (quizState.timerInterval) clearInterval(quizState.timerInterval);
+  quizState = { ...freshQuizState(), mode, questions: selected, timerSeconds: mode === 'blok' ? 30 * 60 : 15 * 60 };
+
+  const badge = document.getElementById('quiz-subject-badge');
+  badge.textContent = MODE_NAMES[mode];
+  badge.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border ${mode === 'blok' ? BLOCK_BADGE : SUBJECTS[mode].badge}`;
+
+  document.getElementById('quiz-lobby').classList.add('hidden');
+  document.getElementById('quiz-results').classList.add('hidden');
+  document.getElementById('quiz-active').classList.remove('hidden');
+  document.getElementById('quiz-paused-banner').classList.add('hidden');
+  document.getElementById('quiz-main-grid').classList.remove('hidden');
+  document.getElementById('btn-pause-quiz').innerHTML = '<i class="fa-solid fa-pause"></i>';
+
+  renderQuestion();
+  startQuizTimer();
+};
+
+function startQuizTimer() {
+  updateTimerDisplay();
+  quizState.timerInterval = setInterval(() => {
+    if (quizState.isPaused) return;
+    quizState.timerSeconds--;
+    updateTimerDisplay();
+    if (quizState.timerSeconds <= 0) {
+      clearInterval(quizState.timerInterval);
+      showToast('Vaqt tugadi! Natijalar hisoblanmoqda...', 'info');
+      confirmFinishQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(Math.max(0, quizState.timerSeconds) / 60), s = Math.max(0, quizState.timerSeconds) % 60;
+  document.getElementById('quiz-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  const box = document.getElementById('quiz-timer-box');
+  box.classList.toggle('border-rose-500/60', quizState.timerSeconds <= 60);
+  box.classList.toggle('text-rose-400', quizState.timerSeconds <= 60);
+}
+
+window.togglePauseQuiz = function () {
+  quizState.isPaused = !quizState.isPaused;
+  document.getElementById('btn-pause-quiz').innerHTML = quizState.isPaused ? '<i class="fa-solid fa-play"></i>' : '<i class="fa-solid fa-pause"></i>';
+  document.getElementById('quiz-paused-banner').classList.toggle('hidden', !quizState.isPaused);
+  document.getElementById('quiz-main-grid').classList.toggle('hidden', quizState.isPaused);
+};
+
+function renderQuestion() {
+  const idx = quizState.currentIndex, total = quizState.questions.length, q = quizState.questions[idx];
+  document.getElementById('quiz-progress-text').textContent = `${idx + 1} / ${total}`;
+  document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+  document.getElementById('question-topic-tag').textContent = `${SUBJECTS[q.subject].label} • ${q.topic}`;
+  document.getElementById('question-points-tag').textContent = `${q.points} ball`;
+
+  const qText = document.getElementById('question-text');
+  if (q.question.includes('\n\n')) {
+    const [head, ...rest] = q.question.split('\n\n');
+    qText.innerHTML = `<p class="mb-3">${escapeHtml(head)}</p><pre class="bg-slate-900 border border-slate-700 rounded-xl p-4 font-mono text-sm text-sky-300 overflow-x-auto">${escapeHtml(rest.join('\n\n'))}</pre>`;
+  } else {
+    qText.textContent = q.question;
+  }
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const box = document.getElementById('options-container');
+  box.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const sel = quizState.userAnswers[idx] === i;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.onclick = () => selectAnswer(i);
+    btn.setAttribute('aria-pressed', sel);
+    btn.className = sel
+      ? 'w-full text-left p-4 rounded-xl border-2 border-sky-500 bg-sky-500/15 text-white flex items-center gap-3.5 transition-all'
+      : 'w-full text-left p-4 rounded-xl border border-slate-700 bg-slate-900/50 hover:bg-slate-800 hover:border-slate-600 text-slate-200 flex items-center gap-3.5 transition-all';
+    btn.innerHTML = `<span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-400 border border-slate-700'}">${letters[i]}</span><span class="text-sm sm:text-base font-medium">${escapeHtml(opt)}</span>`;
+    box.appendChild(btn);
+  });
+
+  document.getElementById('btn-prev-q').disabled = idx === 0;
+  const next = document.getElementById('btn-next-q');
+  if (idx === total - 1) { next.innerHTML = 'Yakunlash <i class="fa-solid fa-check text-xs"></i>'; next.onclick = openFinishConfirmModal; }
+  else { next.innerHTML = 'Keyingi <i class="fa-solid fa-chevron-right text-xs"></i>'; next.onclick = nextQuestion; }
+
+  renderQuestionPalette();
+}
+
+function selectAnswer(i) { quizState.userAnswers[quizState.currentIndex] = i; renderQuestion(); }
+window.prevQuestion = function () { if (quizState.currentIndex > 0) { quizState.currentIndex--; renderQuestion(); } };
+window.nextQuestion = function () { if (quizState.currentIndex < quizState.questions.length - 1) { quizState.currentIndex++; renderQuestion(); } };
+
+function renderQuestionPalette() {
+  const pal = document.getElementById('question-palette');
+  pal.innerHTML = '';
+  const total = quizState.questions.length;
+  document.getElementById('answered-counter').textContent = `${Object.keys(quizState.userAnswers).length}/${total} belgilandi`;
+  for (let i = 0; i < total; i++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = i + 1;
+    btn.onclick = () => { quizState.currentIndex = i; renderQuestion(); };
+    btn.className = 'h-9 rounded-lg text-xs font-bold transition-all ' + (i === quizState.currentIndex ? 'ring-2 ring-white ' : '') +
+      (quizState.userAnswers[i] !== undefined ? 'bg-sky-500 text-slate-950' : 'bg-slate-700/70 text-slate-300 hover:bg-slate-700');
+    pal.appendChild(btn);
+  }
+}
+
+window.openFinishConfirmModal = function () {
+  const total = quizState.questions.length, answered = Object.keys(quizState.userAnswers).length, left = total - answered;
+  document.getElementById('finish-modal-text').textContent = left > 0
+    ? `Siz ${total} ta savoldan ${answered} tasiga javob belgiladingiz (${left} ta savol bo‘sh qolgan). Baribir testni yakunlaysizmi?`
+    : `Barcha ${total} ta savolga javob belgilandi. Testni yakunlab natijalarni ko‘rasizmi?`;
+  document.getElementById('finish-modal').classList.remove('hidden');
+};
+window.closeFinishConfirmModal = function () { document.getElementById('finish-modal').classList.add('hidden'); };
+
+window.confirmFinishQuiz = function () {
+  closeFinishConfirmModal();
+  if (quizState.timerInterval) clearInterval(quizState.timerInterval);
+  const total = quizState.questions.length;
+  if (!total) return;
+
+  let correct = 0, points = 0;
+  quizState.questions.forEach((q, i) => { if (quizState.userAnswers[i] === q.correct) { correct++; points += Number(q.points || 3.1); } });
+  points = Number(points.toFixed(1));
+  const percent = Math.round((correct / total) * 100);
+
+  const stats = safeGetStorage('ab_stats', { testsCompleted: 0, questionsSolved: 0, correctAnswers: 0, bestScore: 0 });
+  stats.testsCompleted += 1; stats.questionsSolved += total; stats.correctAnswers += correct;
+  if (points > stats.bestScore) stats.bestScore = points;
+  safeSetStorage('ab_stats', stats);
+
+  quizState.lastResultData = { mode: quizState.mode, correct, total, points };
+
+  document.getElementById('result-subject-label').textContent = MODE_NAMES[quizState.mode];
+  document.getElementById('res-correct').textContent = `${correct}/${total}`;
+  document.getElementById('res-percent').textContent = `${percent}%`;
+  document.getElementById('res-points').textContent = points.toFixed(1);
+
+  const head = document.getElementById('result-headline'), sub = document.getElementById('result-subtext');
+  if (percent >= 80) { head.textContent = 'A’lo natija! OTM grantiga tayyorsiz!'; sub.textContent = 'Bilimingiz juda yuqori darajada. Shu tempda davom eting.'; }
+  else if (percent >= 50) { head.textContent = 'Yaxshi harakat!'; sub.textContent = 'Xato qilingan mavzularni quyidagi tahlil orqali mustahkamlab oling.'; }
+  else { head.textContent = 'Ko‘proq mashq qilish kerak'; sub.textContent = 'Formulalar bo‘limini ko‘rib chiqing va testni qayta ishlab ko‘ring.'; }
+
+  const saveBtn = document.getElementById('btn-save-score');
+  saveBtn.disabled = false; saveBtn.textContent = 'Reytingga saqlash';
+  saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+  renderReviewList();
+  document.getElementById('quiz-active').classList.add('hidden');
+  document.getElementById('quiz-results').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+function renderReviewList() {
+  const container = document.getElementById('review-list');
+  container.innerHTML = '';
+  const L = ['A', 'B', 'C', 'D'];
+  const aiBar = document.createElement('div');
+  aiBar.innerHTML = `<button type="button" onclick="askDomlaTestAnalysis()" class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500/20 to-blue-500/20 hover:from-sky-500/30 hover:to-blue-500/30 text-sky-300 border border-sky-500/30 text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-robot"></i> Domla AI: natijamni tahlil qil va nimani takrorlashni ayt</button>`;
+  container.appendChild(aiBar);
+  quizState.questions.forEach((q, i) => {
+    const ua = quizState.userAnswers[i], ok = ua === q.correct, none = ua === undefined;
+    const badge = ok ? '<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-400"><i class="fa-solid fa-check mr-1"></i> To‘g‘ri</span>'
+      : none ? '<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-slate-300">Belgilanmagan</span>'
+      : '<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-500/15 text-rose-400"><i class="fa-solid fa-xmark mr-1"></i> Xato</span>';
+    const userText = none ? 'Javob tanlanmagan' : `${L[ua]}) ${escapeHtml(q.options[ua])}`;
+    const card = document.createElement('div');
+    card.className = `rounded-2xl border p-5 sm:p-6 space-y-4 bg-slate-800/50 ${ok ? 'border-emerald-500/30' : 'border-rose-500/30'}`;
+    card.innerHTML = `
+      <div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-slate-400 uppercase">Savol #${i + 1} • ${escapeHtml(q.topic)}</span>${badge}</div>
+      <div class="text-sm sm:text-base font-medium text-white whitespace-pre-line">${escapeHtml(q.question)}</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70"><span class="text-slate-400 block text-xs mb-0.5">Sizning javobingiz:</span><span class="font-semibold ${ok ? 'text-emerald-400' : 'text-rose-400'}">${userText}</span></div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70"><span class="text-slate-400 block text-xs mb-0.5">To‘g‘ri javob:</span><span class="font-semibold text-emerald-400">${L[q.correct]}) ${escapeHtml(q.options[q.correct])}</span></div>
+      </div>
+      <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs sm:text-sm text-slate-200 leading-relaxed"><span class="font-bold text-sky-400 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> Yechim tushuntirishi:</span>${escapeHtml(q.explanation)}</div>
+      <button type="button" onclick="askDomlaAboutQuestion(${i})" class="px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 border border-sky-500/30 text-xs font-semibold flex items-center gap-2"><i class="fa-solid fa-robot"></i> Domla AI bilan batafsil tushunish</button>`;
+    container.appendChild(card);
+  });
+}
+
+window.resetToQuizLobby = function () {
+  document.getElementById('quiz-results').classList.add('hidden');
+  document.getElementById('quiz-active').classList.add('hidden');
+  document.getElementById('quiz-lobby').classList.remove('hidden');
+};
+
+// ==================== 8. VIDEOS & FORMULAS ====================
+function setTabActive(selector, dataKey, value) {
+  document.querySelectorAll(selector).forEach(tab => {
+    const on = tab.dataset[dataKey] === value;
+    tab.classList.toggle('bg-sky-500', on); tab.classList.toggle('text-slate-950', on);
+    tab.classList.toggle('bg-slate-800', !on); tab.classList.toggle('text-slate-300', !on);
+  });
+}
+
+window.setVideoFilter = function (subject) { activeVideoFilter = subject; setTabActive('#video-tabs .tab-btn', 'vTab', subject); renderVideos(); };
+
+window.renderVideos = function () {
+  const query = (document.getElementById('video-search')?.value || '').toLowerCase().trim();
+  const videos = safeGetStorage('ab_videos', DEFAULT_VIDEOS).filter(v => v && isValidYtId(v.youtubeId));
+  const grid = document.getElementById('videos-grid');
+  grid.innerHTML = '';
+  const filtered = videos.filter(v => (activeVideoFilter === 'all' || v.subject === activeVideoFilter) &&
+    ((v.title || '').toLowerCase().includes(query) || (v.desc || '').toLowerCase().includes(query)));
+
+  if (!filtered.length) { grid.innerHTML = '<div class="col-span-full py-12 text-center text-slate-400">Hozircha bu bo\'limda video darsliklar topilmadi.</div>'; return; }
+
+  filtered.forEach(vid => {
+    const st = SUBJECTS[vid.subject] || SUBJECTS.fizika;
+    const card = document.createElement('div');
+    card.className = 'bg-slate-800/60 border border-slate-700/80 hover:border-sky-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all group cursor-pointer';
+    card.tabIndex = 0;
+    card.onclick = () => playVideoLesson(vid.id);
+    card.onkeydown = ev => { if (ev.key === 'Enter') playVideoLesson(vid.id); };
+    card.innerHTML = `
+      <div>
+        <div class="relative aspect-video bg-slate-900 overflow-hidden">
+          <img src="https://img.youtube.com/vi/${vid.youtubeId}/hqdefault.jpg" loading="lazy" alt="${escapeHtml(vid.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-85 group-hover:opacity-100">
+          <div class="absolute inset-0 bg-slate-950/30 flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-sky-500/90 text-slate-950 flex items-center justify-center text-base shadow-lg group-hover:scale-110 transition-transform"><i class="fa-solid fa-play ml-0.5"></i></div></div>
+          ${vid.duration ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 text-[11px] font-mono text-slate-200">${escapeHtml(vid.duration)}</span>` : ''}
+        </div>
+        <div class="p-5 space-y-2.5">
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold border ${st.soft} ${st.text} ${st.border}">${st.label}</span>
+          <h3 class="font-bold text-white text-base leading-snug group-hover:text-sky-400 transition-colors">${escapeHtml(vid.title)}</h3>
+          <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">${escapeHtml(vid.desc || '')}</p>
+        </div>
+      </div>
+      <div class="px-5 pb-4 pt-1 flex items-center justify-between text-xs font-medium text-sky-400"><span>Darsni tomosha qilish</span><i class="fa-solid fa-arrow-right"></i></div>`;
+    grid.appendChild(card);
+  });
+};
+
+window.playVideoLesson = function (videoId) {
+  const vid = safeGetStorage('ab_videos', DEFAULT_VIDEOS).find(v => v.id === videoId);
+  if (!vid || !isValidYtId(vid.youtubeId)) return;
+  document.getElementById('modal-video-subject').textContent = (SUBJECTS[vid.subject] || {}).label || vid.subject;
+  document.getElementById('modal-video-title').textContent = vid.title;
+  document.getElementById('modal-video-desc').textContent = vid.desc || '';
+  document.getElementById('modal-video-iframe').src = `https://www.youtube.com/embed/${vid.youtubeId}?autoplay=1`;
+  document.getElementById('video-player-modal').classList.remove('hidden');
+};
+window.closeVideoPlayer = function () {
+  document.getElementById('modal-video-iframe').src = '';
+  document.getElementById('video-player-modal').classList.add('hidden');
+};
+
+window.openFormulasTab = function (subject) { navigateTo('formulas'); setFormulaFilter(subject); };
+window.setFormulaFilter = function (subject) { activeFormulaFilter = subject; setTabActive('#formula-tabs .tab-btn', 'fTab', subject); renderFormulas(); };
+
+window.renderFormulas = function () {
+  const query = (document.getElementById('formula-search')?.value || '').toLowerCase().trim();
+  const grid = document.getElementById('formulas-grid');
+  grid.innerHTML = '';
+  const filtered = getAllFormulas().filter(f => (activeFormulaFilter === 'all' || f.subject === activeFormulaFilter) &&
+    [f.title, f.category, f.formula, f.desc].some(t => String(t || '').toLowerCase().includes(query)));
+
+  if (!filtered.length) { grid.innerHTML = '<div class="col-span-full py-12 text-center text-slate-400">So‘rov bo‘yicha formula topilmadi.</div>'; return; }
+
+  filtered.forEach(f => {
+    const st = SUBJECTS[f.subject];
+    const card = document.createElement('div');
+    card.className = 'bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 flex flex-col justify-between space-y-4';
+    card.innerHTML = `
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${st.text} ${st.soft} ${st.border}">${st.label}</span>
+          <span class="text-xs text-slate-400">${escapeHtml(f.category)}</span>
+        </div>
+        <h3 class="font-bold text-white text-base">${escapeHtml(f.title)}</h3>
+        <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-700/80 font-mono text-sm sm:text-base text-sky-300 font-semibold overflow-x-auto">${escapeHtml(f.formula)}</div>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed pt-1">${escapeHtml(f.desc)}</p>`;
+    grid.appendChild(card);
+  });
+};
+
+// ==================== 9. FULL ADMIN PANEL ====================
+window.openAdminAuthModal = function () {
+  const input = document.getElementById('admin-password-input');
+  input.value = '';
+  document.getElementById('admin-auth-error').classList.add('hidden');
+  document.getElementById('admin-auth-modal').classList.remove('hidden');
+  setTimeout(() => input.focus(), 100);
+};
+window.closeAdminAuthModal = function () { document.getElementById('admin-auth-modal').classList.add('hidden'); };
+
+window.verifyAdminPassword = async function (e) {
+  e.preventDefault();
+  const err = document.getElementById('admin-auth-error');
+  if (Date.now() < adminLockUntil) {
+    err.textContent = 'Juda ko‘p urinish. 30 soniya kuting.'; err.classList.remove('hidden'); return;
+  }
+  let hash = '';
+  try { hash = await sha256(document.getElementById('admin-password-input').value); }
+  catch (x) { err.textContent = 'Xavfsiz rejim kerak (https yoki localhost).'; err.classList.remove('hidden'); return; }
+
+  if (hash === MASTER_HASH) {
+    adminFails = 0;
+    err.classList.add('hidden');
+    closeAdminAuthModal();
+    openAdminPanel();
+  } else {
+    if (++adminFails >= 5) { adminLockUntil = Date.now() + 30000; adminFails = 0; }
+    err.textContent = 'Parol noto‘g‘ri!';
+    err.classList.remove('hidden');
+  }
+};
+
+function openAdminPanel() {
+  document.getElementById('admin-panel-modal').classList.remove('hidden');
+  switchAdminTab('questions');
+}
+window.closeAdminPanel = function () { document.getElementById('admin-panel-modal').classList.add('hidden'); };
+
+window.switchAdminTab = function (tab) {
+  document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+    btn.className = btn.dataset.adminTab === tab
+      ? 'admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-semibold border-b-2 border-amber-500 text-amber-400 bg-slate-800/50'
+      : 'admin-tab-btn px-3.5 py-2 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-slate-400 hover:text-white';
+  });
+  ['questions', 'videos', 'formulas', 'leaderboard', 'students', 'system'].forEach(t => {
+    document.getElementById(`admin-section-${t}`).classList.toggle('hidden', tab !== t);
+  });
+  if (tab === 'system') loadSystemStatsForm();
+  renderAdminLists();
+};
+
+// --- Savollar CRUD ---
+window.handleAdminSaveQuestion = function (e) {
+  e.preventDefault();
+  const editId = document.getElementById('adm-q-edit-id').value.trim();
+  const qObj = {
+    subject: document.getElementById('adm-q-subject').value,
+    topic: document.getElementById('adm-q-topic').value.trim(),
+    points: parseFloat(document.getElementById('adm-q-points').value) || 3.1,
+    question: document.getElementById('adm-q-text').value.trim(),
+    options: [0, 1, 2, 3].map(i => document.getElementById(`adm-q-opt${i}`).value.trim()),
+    correct: parseInt(document.getElementById('adm-q-correct').value, 10),
+    explanation: document.getElementById('adm-q-exp').value.trim() || 'Yechim izohi kiritilmagan.'
+  };
+
+  if (editId) {
+    const custom = safeGetStorage('ab_custom_questions', []);
+    const cIdx = custom.findIndex(x => x.id === editId);
+    if (cIdx !== -1) {
+      custom[cIdx] = { ...custom[cIdx], ...qObj, id: editId };
+      safeSetStorage('ab_custom_questions', custom);
+    } else {
+      const editedMap = safeGetStorage('ab_edited_questions', {});
+      editedMap[editId] = qObj;
+      safeSetStorage('ab_edited_questions', editedMap);
+    }
+    showToast('Savol yangilandi!');
+  } else {
+    const custom = safeGetStorage('ab_custom_questions', []);
+    custom.unshift({ id: 'custom_q_' + Date.now(), ...qObj });
+    safeSetStorage('ab_custom_questions', custom);
+    showToast('Yangi test savoli qo‘shildi!');
+  }
+
+  cancelEditQuestion();
+  e.target.reset();
+  document.getElementById('adm-q-points').value = '3.1';
+  updateSubjectCountsUI();
+  renderAdminLists();
+};
+
+function startEditQuestion(id) {
+  const q = getAllQuestions().find(item => item.id === id);
+  if (!q) return;
+  document.getElementById('adm-q-edit-id').value = q.id;
+  document.getElementById('adm-q-subject').value = q.subject;
+  document.getElementById('adm-q-topic').value = q.topic;
+  document.getElementById('adm-q-points').value = q.points ?? 3.1;
+  document.getElementById('adm-q-text').value = q.question;
+  [0, 1, 2, 3].forEach(i => { document.getElementById(`adm-q-opt${i}`).value = q.options[i] || ''; });
+  document.getElementById('adm-q-correct').value = String(q.correct);
+  document.getElementById('adm-q-exp').value = q.explanation || '';
+  document.getElementById('adm-q-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-sky-400"></i> Savolni tahrirlash';
+  document.getElementById('adm-q-submit-btn').innerHTML = '<i class="fa-solid fa-check"></i> O‘zgarishni saqlash';
+  document.getElementById('adm-q-cancel-edit').classList.remove('hidden');
+  document.getElementById('adm-q-text').focus();
+}
+
+window.cancelEditQuestion = function () {
+  document.getElementById('adm-q-edit-id').value = '';
+  document.getElementById('adm-q-form-title').innerHTML = '<i class="fa-solid fa-pen text-amber-400"></i> Yangi test savoli yaratish';
+  document.getElementById('adm-q-submit-btn').innerHTML = '<i class="fa-solid fa-plus"></i> Savolni bazaga qo\'shish';
+  document.getElementById('adm-q-cancel-edit').classList.add('hidden');
+};
+
+function deleteAnyQuestion(id) {
+  const custom = safeGetStorage('ab_custom_questions', []);
+  if (custom.some(q => q.id === id)) {
+    safeSetStorage('ab_custom_questions', custom.filter(q => q.id !== id));
+  } else {
+    const deleted = new Set(safeGetStorage('ab_deleted_questions', []));
+    deleted.add(id);
+    safeSetStorage('ab_deleted_questions', [...deleted]);
+  }
+  if (document.getElementById('adm-q-edit-id').value === id) cancelEditQuestion();
+  updateSubjectCountsUI();
+  renderAdminLists();
+  showToast('Savol o‘chirildi', 'info');
+}
+
+window.restoreDefaultQuestions = function () {
+  safeSetStorage('ab_deleted_questions', []);
+  safeSetStorage('ab_edited_questions', {});
+  updateSubjectCountsUI();
+  renderAdminLists();
+  showToast('Standart savollar qayta tiklandi!');
+};
+
+// --- Videolar CRUD ---
+window.handleAdminSaveVideo = function (e) {
+  e.preventDefault();
+  const ytId = extractYouTubeId(document.getElementById('adm-v-url').value.trim());
+  if (!ytId) { showToast('YouTube havolasi noto‘g‘ri!', 'info'); return; }
+  const editId = document.getElementById('adm-v-edit-id').value.trim();
+  const videos = safeGetStorage('ab_videos', DEFAULT_VIDEOS);
+  const vObj = {
+    subject: document.getElementById('adm-v-subject').value,
+    title: document.getElementById('adm-v-title').value.trim(),
+    youtubeId: ytId,
+    duration: document.getElementById('adm-v-duration').value.trim() || '15:00',
+    desc: document.getElementById('adm-v-desc').value.trim()
+  };
+
+  if (editId) {
+    const idx = videos.findIndex(v => v.id === editId);
+    if (idx !== -1) videos[idx] = { ...videos[idx], ...vObj, id: editId };
+    showToast('Video darslik yangilandi!');
+  } else {
+    videos.unshift({ id: 'vid_' + Date.now(), ...vObj });
+    showToast('Video darslik joylandi!');
+  }
+
+  safeSetStorage('ab_videos', videos);
+  cancelEditVideo();
+  e.target.reset();
+  renderVideos(); renderAdminLists();
+};
+
+function startEditVideo(id) {
+  const v = safeGetStorage('ab_videos', DEFAULT_VIDEOS).find(item => item.id === id);
+  if (!v) return;
+  document.getElementById('adm-v-edit-id').value = v.id;
+  document.getElementById('adm-v-subject').value = v.subject;
+  document.getElementById('adm-v-title').value = v.title;
+  document.getElementById('adm-v-url').value = v.youtubeId;
+  document.getElementById('adm-v-duration').value = v.duration || '';
+  document.getElementById('adm-v-desc').value = v.desc || '';
+  document.getElementById('adm-v-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-sky-400"></i> Video darslikni tahrirlash';
+  document.getElementById('adm-v-submit-btn').innerHTML = '<i class="fa-solid fa-check"></i> Saqlash';
+  document.getElementById('adm-v-cancel-edit').classList.remove('hidden');
+}
+
+window.cancelEditVideo = function () {
+  document.getElementById('adm-v-edit-id').value = '';
+  document.getElementById('adm-v-form-title').innerHTML = '<i class="fa-brands fa-youtube text-rose-500"></i> Yangi video darslik qo\'shish';
+  document.getElementById('adm-v-submit-btn').innerHTML = '<i class="fa-solid fa-plus"></i> Video darslikni joylash';
+  document.getElementById('adm-v-cancel-edit').classList.add('hidden');
+};
+
+function deleteVideoLesson(id) {
+  safeSetStorage('ab_videos', safeGetStorage('ab_videos', DEFAULT_VIDEOS).filter(v => v.id !== id));
+  if (document.getElementById('adm-v-edit-id').value === id) cancelEditVideo();
+  renderVideos(); renderAdminLists(); showToast('Video darslik o‘chirildi', 'info');
+}
+
+// --- Formulalar CRUD ---
+window.handleAdminSaveFormula = function (e) {
+  e.preventDefault();
+  const editId = document.getElementById('adm-f-edit-id').value.trim();
+  const list = getAllFormulas();
+  const fObj = {
+    subject: document.getElementById('adm-f-subject').value,
+    category: document.getElementById('adm-f-category').value.trim(),
+    title: document.getElementById('adm-f-title').value.trim(),
+    formula: document.getElementById('adm-f-formula').value.trim(),
+    desc: document.getElementById('adm-f-desc').value.trim()
+  };
+  if (editId) {
+    const idx = list.findIndex(x => x.id === editId);
+    if (idx !== -1) list[idx] = { ...list[idx], ...fObj, id: editId };
+    showToast('Formula yangilandi!');
+  } else {
+    list.unshift({ id: 'f_' + Date.now(), ...fObj });
+    showToast('Formula qo‘shildi!');
+  }
+  safeSetStorage('ab_formulas', list);
+  cancelEditFormula();
+  e.target.reset();
+  renderFormulas(); renderAdminLists();
+};
+
+function startEditFormula(id) {
+  const f = getAllFormulas().find(x => x.id === id);
+  if (!f) return;
+  document.getElementById('adm-f-edit-id').value = f.id;
+  document.getElementById('adm-f-subject').value = f.subject;
+  document.getElementById('adm-f-category').value = f.category;
+  document.getElementById('adm-f-title').value = f.title;
+  document.getElementById('adm-f-formula').value = f.formula;
+  document.getElementById('adm-f-desc').value = f.desc;
+  document.getElementById('adm-f-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-sky-400"></i> Formulani tahrirlash';
+  document.getElementById('adm-f-submit-btn').innerHTML = '<i class="fa-solid fa-check"></i> Saqlash';
+  document.getElementById('adm-f-cancel-edit').classList.remove('hidden');
+}
+
+window.cancelEditFormula = function () {
+  document.getElementById('adm-f-edit-id').value = '';
+  document.getElementById('adm-f-form-title').innerHTML = '<i class="fa-solid fa-square-root-variable text-emerald-400"></i> Yangi formula qo\'shish';
+  document.getElementById('adm-f-submit-btn').innerHTML = '<i class="fa-solid fa-plus"></i> Formulani saqlash';
+  document.getElementById('adm-f-cancel-edit').classList.add('hidden');
+};
+
+function deleteFormulaItem(id) {
+  safeSetStorage('ab_formulas', getAllFormulas().filter(x => x.id !== id));
+  if (document.getElementById('adm-f-edit-id').value === id) cancelEditFormula();
+  renderFormulas(); renderAdminLists(); showToast('Formula o‘chirildi', 'info');
+}
+
+// --- Reyting CRUD ---
+window.handleAdminSaveLeader = function (e) {
+  e.preventDefault();
+  const editRaw = document.getElementById('adm-l-edit-idx').value;
+  const board = safeGetStorage('ab_leaderboard', DEFAULT_LEADERBOARD);
+  const entry = {
+    name: document.getElementById('adm-l-name').value.trim(),
+    mode: document.getElementById('adm-l-mode').value,
+    correct: parseInt(document.getElementById('adm-l-correct').value, 10) || 0,
+    total: Math.max(1, parseInt(document.getElementById('adm-l-total').value, 10) || 10),
+    points: Number((parseFloat(document.getElementById('adm-l-points').value) || 0).toFixed(1)),
+    date: 'Admin'
+  };
+  if (editRaw !== '') {
+    const idx = parseInt(editRaw, 10);
+    if (board[idx]) board[idx] = { ...board[idx], ...entry };
+    showToast('Reyting yozuvi yangilandi!');
+  } else {
+    board.push(entry);
+    showToast('Reytingga natija qo‘shildi!');
+  }
+  board.sort((a, b) => b.points - a.points);
+  safeSetStorage('ab_leaderboard', board.slice(0, 50));
+  cancelEditLeader();
+  e.target.reset();
+  renderLeaderboard(); renderAdminLists();
+};
+
+function startEditLeader(idx) {
+  const board = safeGetStorage('ab_leaderboard', DEFAULT_LEADERBOARD);
+  const item = board[idx];
+  if (!item) return;
+  document.getElementById('adm-l-edit-idx').value = String(idx);
+  document.getElementById('adm-l-name').value = item.name;
+  document.getElementById('adm-l-mode').value = item.mode;
+  document.getElementById('adm-l-correct').value = item.correct;
+  document.getElementById('adm-l-total').value = item.total;
+  document.getElementById('adm-l-points').value = item.points;
+  document.getElementById('adm-l-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-sky-400"></i> Reyting yozuvini tahrirlash';
+  document.getElementById('adm-l-cancel-edit').classList.remove('hidden');
+}
+
+window.cancelEditLeader = function () {
+  document.getElementById('adm-l-edit-idx').value = '';
+  document.getElementById('adm-l-form-title').innerHTML = '<i class="fa-solid fa-trophy text-amber-400"></i> Reytingga natija qo\'shish / tahrirlash';
+  document.getElementById('adm-l-cancel-edit').classList.add('hidden');
+};
+
+function deleteLeaderItem(idx) {
+  const board = safeGetStorage('ab_leaderboard', DEFAULT_LEADERBOARD);
+  board.splice(idx, 1);
+  safeSetStorage('ab_leaderboard', board);
+  renderLeaderboard(); renderAdminLists(); showToast('Reyting yozuvi o‘chirildi', 'info');
+}
+
+window.clearLeaderboardAdmin = function () {
+  safeSetStorage('ab_leaderboard', []);
+  renderLeaderboard(); renderAdminLists(); showToast('Reyting tozalandi', 'info');
+};
+
+// --- O'quvchilar va Qurilma ---
+function deleteStudentAdmin(idx) {
+  const users = safeGetStorage('ab_users', []);
+  const target = users[idx];
+  users.splice(idx, 1);
+  safeSetStorage('ab_users', users);
+  if (target && safeGetStorage('ab_device_locked_contact', null) === target.contactKey) {
+    try { localStorage.removeItem('ab_device_locked_contact'); } catch (_) {}
+  }
+  if (currentUser && target && currentUser.contactKey === target.contactKey) {
+    logoutUser();
+    closeAdminPanel();
+  }
+  renderAdminLists();
+  showToast('O‘quvchi hisobi o‘chirildi', 'info');
+}
+
+window.unlockDeviceAdmin = function () {
+  try { localStorage.removeItem('ab_device_locked_contact'); } catch (_) {}
+  renderAdminLists();
+  showToast('Qurilma blokirovkasi yechildi');
+};
+
+// --- Statistika va Tizim ---
+function loadSystemStatsForm() {
+  const s = safeGetStorage('ab_stats', { testsCompleted: 0, questionsSolved: 0, correctAnswers: 0, bestScore: 0 });
+  document.getElementById('adm-st-tests').value = s.testsCompleted;
+  document.getElementById('adm-st-questions').value = s.questionsSolved;
+  document.getElementById('adm-st-correct').value = s.correctAnswers;
+  document.getElementById('adm-st-best').value = s.bestScore;
+}
+
+window.handleAdminSaveStats = function (e) {
+  e.preventDefault();
+  safeSetStorage('ab_stats', {
+    testsCompleted: Math.max(0, parseInt(document.getElementById('adm-st-tests').value, 10) || 0),
+    questionsSolved: Math.max(0, parseInt(document.getElementById('adm-st-questions').value, 10) || 0),
+    correctAnswers: Math.max(0, parseInt(document.getElementById('adm-st-correct').value, 10) || 0),
+    bestScore: Math.max(0, Number((parseFloat(document.getElementById('adm-st-best').value) || 0).toFixed(1)))
+  });
+  updateHomeStats();
+  showToast('Statistika yangilandi!');
+};
+
+window.resetStatsAdmin = function () {
+  safeSetStorage('ab_stats', { testsCompleted: 0, questionsSolved: 0, correctAnswers: 0, bestScore: 0 });
+  loadSystemStatsForm();
+  updateHomeStats();
+  showToast('Statistika nolga tushirildi', 'info');
+};
+
+window.factoryResetAdmin = function () {
+  safeSetStorage('ab_custom_questions', []);
+  safeSetStorage('ab_deleted_questions', []);
+  safeSetStorage('ab_edited_questions', {});
+  safeSetStorage('ab_videos', DEFAULT_VIDEOS);
+  safeSetStorage('ab_formulas', DEFAULT_FORMULAS);
+  safeSetStorage('ab_leaderboard', DEFAULT_LEADERBOARD);
+  safeSetStorage('ab_stats', { testsCompleted: 0, questionsSolved: 0, correctAnswers: 0, bestScore: 0 });
+  updateSubjectCountsUI();
+  updateHomeStats();
+  renderVideos();
+  renderFormulas();
+  renderLeaderboard();
+  loadSystemStatsForm();
+  renderAdminLists();
+  showToast('Barcha ma\'lumotlar standart holatga qaytarildi!');
+};
+
+// --- Eksport / Import ---
+window.exportAdminBackup = function () {
+  const backup = {
+    customQuestions: safeGetStorage('ab_custom_questions', []),
+    deletedQuestions: safeGetStorage('ab_deleted_questions', []),
+    editedQuestions: safeGetStorage('ab_edited_questions', {}),
+    videos: safeGetStorage('ab_videos', DEFAULT_VIDEOS),
+    formulas: getAllFormulas(),
+    users: safeGetStorage('ab_users', []),
+    leaderboard: safeGetStorage('ab_leaderboard', DEFAULT_LEADERBOARD),
+    stats: safeGetStorage('ab_stats', { testsCompleted: 0, questionsSolved: 0, correctAnswers: 0, bestScore: 0 })
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = `abituriyent_pro_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('Zaxira nusxa (JSON) yuklab olindi!');
+};
+
+window.importAdminBackup = function (e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    try {
+      const d = JSON.parse(evt.target.result);
+      if (Array.isArray(d.customQuestions)) safeSetStorage('ab_custom_questions', d.customQuestions);
+      if (Array.isArray(d.deletedQuestions)) safeSetStorage('ab_deleted_questions', d.deletedQuestions);
+      if (d.editedQuestions && typeof d.editedQuestions === 'object') safeSetStorage('ab_edited_questions', d.editedQuestions);
+      if (Array.isArray(d.videos)) safeSetStorage('ab_videos', d.videos);
+      if (Array.isArray(d.formulas)) safeSetStorage('ab_formulas', d.formulas);
+      if (Array.isArray(d.users)) safeSetStorage('ab_users', d.users);
+      if (Array.isArray(d.leaderboard)) safeSetStorage('ab_leaderboard', d.leaderboard);
+      if (d.stats && typeof d.stats === 'object') safeSetStorage('ab_stats', d.stats);
+      updateSubjectCountsUI(); updateHomeStats(); renderVideos(); renderFormulas(); renderLeaderboard(); renderAdminLists();
+      showToast('Ma’lumotlar muvaffaqiyatli tiklandi!');
+    } catch (err) { showToast('JSON fayl formati noto‘g‘ri!', 'info'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+
+function renderAdminLists() {
+  const activeQuestions = getAllQuestions();
+  const filterSubj = document.getElementById('adm-q-filter-subject')?.value || 'all';
+  const visibleQuestions = filterSubj === 'all' ? activeQuestions : activeQuestions.filter(q => q.subject === filterSubj);
+  const deletedCount = safeGetStorage('ab_deleted_questions', []).length;
+
+  document.getElementById('admin-tab-q-count').textContent = activeQuestions.length;
+  document.getElementById('admin-custom-q-count').textContent = visibleQuestions.length;
+
+  const restoreBtn = document.getElementById('btn-restore-questions');
+  if (restoreBtn) {
+    restoreBtn.classList.toggle('hidden', deletedCount === 0);
+    document.getElementById('admin-deleted-q-count').textContent = deletedCount;
+  }
+
+  document.getElementById('admin-custom-questions-list').innerHTML = visibleQuestions.length === 0
+    ? '<p class="text-xs text-slate-500 py-4 text-center">Tanlangan bo‘limda faol savollar yo‘q.</p>'
+    : visibleQuestions.map(q => {
+      const subjLabel = SUBJECTS[q.subject]?.label || q.subject;
+      const badgeText = String(q.id || '').startsWith('custom_q_') ? "Qo'shilgan" : "Standart";
+      return `
+      <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 flex items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase text-amber-400">${escapeHtml(subjLabel)} • ${escapeHtml(q.topic)} • ${q.points}b</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700">${badgeText}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-white font-medium whitespace-pre-line">${escapeHtml(q.question)}</p>
+          <p class="text-[11px] text-emerald-400">To'g'ri javob: ${escapeHtml((q.options || [])[q.correct])}</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-edit-q="${escapeHtml(q.id)}" class="p-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-400 text-xs" title="Tahrirlash" aria-label="Tahrirlash"><i class="fa-solid fa-pen"></i></button>
+          <button type="button" data-del-q="${escapeHtml(q.id)}" class="p-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 text-xs" title="O'chirish" aria-label="O'chirish"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>`;
+    }).join('');
+
+  const videos = safeGetStorage('ab_videos', DEFAULT_VIDEOS);
+  document.getElementById('admin-tab-v-count').textContent = videos.length;
+  document.getElementById('admin-videos-count').textContent = videos.length;
+  document.getElementById('admin-videos-list').innerHTML = videos.map(v => `
+    <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 flex items-center justify-between gap-3">
+      <div><span class="text-[11px] font-bold uppercase text-sky-400">${escapeHtml(v.subject)} • ${escapeHtml(v.duration || '')}</span>
+        <p class="text-xs sm:text-sm text-white font-medium">${escapeHtml(v.title)}</p></div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" data-edit-v="${escapeHtml(v.id)}" class="p-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-400 text-xs" title="Tahrirlash"><i class="fa-solid fa-pen"></i></button>
+        <button type="button" data-del-v="${escapeHtml(v.id)}" class="p-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 text-xs" title="O'chirish"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`).join('');
+
+  const formulas = getAllFormulas();
+  document.getElementById('admin-tab-f-count').textContent = formulas.length;
+  document.getElementById('admin-formulas-count').textContent = formulas.length;
+  document.getElementById('admin-formulas-list').innerHTML = formulas.map(f => `
+    <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <span class="text-[11px] font-bold uppercase text-emerald-400">${escapeHtml(SUBJECTS[f.subject]?.label || f.subject)} • ${escapeHtml(f.category)}</span>
+        <p class="text-xs sm:text-sm text-white font-semibold truncate">${escapeHtml(f.title)} — <code class="text-sky-300 font-mono">${escapeHtml(f.formula)}</code></p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" data-edit-f="${escapeHtml(f.id)}" class="p-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-400 text-xs" title="Tahrirlash"><i class="fa-solid fa-pen"></i></button>
+        <button type="button" data-del-f="${escapeHtml(f.id)}" class="p-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 text-xs" title="O'chirish"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`).join('');
+
+  const board = safeGetStorage('ab_leaderboard', DEFAULT_LEADERBOARD);
+  document.getElementById('admin-tab-l-count').textContent = board.length;
+  document.getElementById('admin-leaderboard-list').innerHTML = board.length === 0
+    ? '<p class="text-xs text-slate-500 py-3 text-center">Reyting bo‘sh.</p>'
+    : board.map((x, idx) => `
+      <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 flex items-center justify-between gap-3 text-xs">
+        <div><b class="text-white">${escapeHtml(x.name)}</b> • <span class="text-slate-400">${escapeHtml(MODE_NAMES[x.mode] || x.mode)}</span> • <span class="text-emerald-400 font-mono font-bold">${Number(x.points).toFixed(1)} ball</span> (${x.correct}/${x.total})</div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-edit-l="${idx}" class="p-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-400"><i class="fa-solid fa-pen"></i></button>
+          <button type="button" data-del-l="${idx}" class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>`).join('');
+
+  const users = safeGetStorage('ab_users', []);
+  document.getElementById('admin-students-count').textContent = users.length;
+  const locked = safeGetStorage('ab_device_locked_contact', null);
+  document.getElementById('adm-device-lock-status').textContent = locked || "Biriktirilmagan";
+  document.getElementById('admin-students-tbody').innerHTML = users.length === 0
+    ? '<tr><td colspan="6" class="py-6 text-center text-xs text-slate-500">Hali ro‘yxatdan o‘tgan o‘quvchilar yo‘q.</td></tr>'
+    : users.map((u, i) => `
+      <tr class="hover:bg-slate-800/40">
+        <td class="py-2.5 px-4 text-slate-400">${i + 1}</td>
+        <td class="py-2.5 px-4 font-semibold text-white">${escapeHtml(u.fullName)}</td>
+        <td class="py-2.5 px-4 text-slate-300">${escapeHtml(u.contact)}</td>
+        <td class="py-2.5 px-4 text-sky-400 text-xs">${escapeHtml(u.track)}</td>
+        <td class="py-2.5 px-4 text-slate-400 text-xs">${escapeHtml(u.joinedAt || '')}</td>
+        <td class="py-2.5 px-4 text-right"><button type="button" data-del-u="${i}" class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button></td>
+      </tr>`).join('');
+}
+
+document.getElementById('admin-panel-modal').addEventListener('click', e => {
+  const eq = e.target.closest('[data-edit-q]'), dq = e.target.closest('[data-del-q]');
+  const ev = e.target.closest('[data-edit-v]'), dv = e.target.closest('[data-del-v]');
+  const ef = e.target.closest('[data-edit-f]'), df = e.target.closest('[data-del-f]');
+  const el = e.target.closest('[data-edit-l]'), dl = e.target.closest('[data-del-l]');
+  const du = e.target.closest('[data-del-u]');
+  if (eq) startEditQuestion(eq.dataset.editQ);
+  if (dq) deleteAnyQuestion(dq.dataset.delQ);
+  if (ev) startEditVideo(ev.dataset.editV);
+  if (dv) deleteVideoLesson(dv.dataset.delV);
+  if (ef) startEditFormula(ef.dataset.editF);
+  if (df) deleteFormulaItem(df.dataset.delF);
+  if (el) startEditLeader(parseInt(el.dataset.editL, 10));
+  if (dl) deleteLeaderItem(parseInt(dl.dataset.delL, 10));
+  if (du) deleteStudentAdmin(parseInt(du.dataset.delU, 10));
+});
+
+// ==================== 10. LEADERBOARD ====================
+window.saveResultToLeaderboard = function () {
+  const r = quizState.lastResultData;
+  if (!r) return;
+  const name = document.getElementById('applicant-name-input').value.trim() || 'Mehmon Abituriyent';
+  const board = safeGetStorage('ab_leaderboard', DEFAULT_LEADERBOARD);
+  board.push({ name, mode: r.mode, correct: r.correct, total: r.total, points: r.points, date: 'Hozirgina', isUser: true });
+  board.sort((a, b) => b.points - a.points);
+  safeSetStorage('ab_leaderboard', board.slice(0, 30));
+
+  const btn = document.getElementById('btn-save-score');
+  btn.disabled = true; btn.textContent = 'Saqlandi!'; btn.classList.add('opacity-50', 'cursor-not-allowed');
+  showToast('Natijangiz reyting jadvaliga qo‘shildi!');
+  renderLeaderboard();
+};
+
+window.renderLeaderboard = function () {
+  const filter = document.getElementById('leaderboard-filter').value;
+  const board = safeGetStorage('ab_leaderboard', DEFAULT_LEADERBOARD).slice().sort((a, b) => b.points - a.points);
+  const filtered = filter === 'all' ? board : board.filter(x => x.mode === filter);
+  const tbody = document.getElementById('leaderboard-body');
+  tbody.innerHTML = '';
+
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-400">Ushbu yo‘nalish bo‘yicha hali natijalar yo‘q. Birinchi bo‘ling!</td></tr>'; return; }
+
+  const badge = m => m === 'blok'
+    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-amber-500/15 text-amber-400">Blok Test</span>'
+    : SUBJECTS[m] ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-medium ${SUBJECTS[m].soft} ${SUBJECTS[m].text}">${SUBJECTS[m].label}</span>` : escapeHtml(m);
+
+  filtered.forEach((entry, idx) => {
+    let rank = `<span class="font-mono text-slate-400 font-bold">#${idx + 1}</span>`;
+    if (idx === 0) rank = '<span class="text-amber-400 font-bold"><i class="fa-solid fa-crown"></i> 1</span>';
+    if (idx === 1) rank = '<span class="text-slate-300 font-bold"><i class="fa-solid fa-medal"></i> 2</span>';
+    if (idx === 2) rank = '<span class="text-amber-600 font-bold"><i class="fa-solid fa-medal"></i> 3</span>';
+    const tr = document.createElement('tr');
+    tr.className = entry.isUser ? 'bg-sky-500/10' : 'hover:bg-slate-800/40';
+    tr.innerHTML = `
+      <td class="py-3.5 px-5">${rank}</td>
+      <td class="py-3.5 px-5 font-semibold text-white">${escapeHtml(entry.name)}${entry.isUser ? ' <span class="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-sky-500 text-slate-950 font-bold">Siz</span>' : ''}</td>
+      <td class="py-3.5 px-5">${badge(entry.mode)}</td>
+      <td class="py-3.5 px-5 text-slate-300">${entry.correct}/${entry.total} (${Math.round((entry.correct / entry.total) * 100)}%)</td>
+      <td class="py-3.5 px-5 text-right font-mono font-bold text-emerald-400">${Number(entry.points).toFixed(1)}</td>`;
+    tbody.appendChild(tr);
+  });
+};
+
+// ==================== 11. DOMLA AI (SUZUVCHI YORDAMCHI) ====================
+// ⬇️ Appwrite funksiyangiz manzili (Functions → funksiya → Domains). Yangi funksiya ochsangiz — shu yerni almashtiring!
+// Avval o'z serveringiz (/api/chat, Vercel), ishlamasa Appwrite funksiyasi sinab ko'riladi.
+const DOMLA_AI_ENDPOINTS = ['/api/chat', 'https://starter-function-8sx6.fra.appwrite.run'];
+const DOMLA_AI_ENDPOINT = DOMLA_AI_ENDPOINTS[0];
+async function domlaPost(payload, signal) {
+  let last;
+  for (const url of DOMLA_AI_ENDPOINTS) {
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal });
+      const raw = await r.text();
+      let data = {}; try { data = JSON.parse(raw); } catch {}
+      if (r.ok && (data.reply || data.ok)) return { response: r, rawText: raw, data };
+      last = { response: r, rawText: raw, data };
+    } catch (err) { if (err?.name === 'AbortError') throw err; last = { response: { ok: false, status: 0 }, rawText: String(err?.message || err), data: {} }; }
+  }
+  return last;
+}
+const domlaChatHistory = [];
+
+function formatAiReplyToHtml(rawText) {
+  const escaped = escapeHtml(String(rawText || '').trim());
+  return escaped
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-black/30 text-sky-300 text-xs">$1</code>')
+    .replace(/^\s*[-*]\s+/gm, '• ')
+    .replace(/\n/g, '<br>');
+}
+
+window.toggleDomlaDrawer = function () {
+  const panel = document.getElementById('domla-side-panel');
+  const launcher = document.getElementById('domla-launcher');
+  panel.classList.toggle('hidden');
+  const open = !panel.classList.contains('hidden');
+  if (launcher) launcher.classList.toggle('hidden', open);
+  if (open) {
+    initDomlaWelcome();
+    setTimeout(() => document.getElementById('domla-input')?.focus(), 80);
+  }
+};
+
+window.setDomlaTab = function (tab) {
+  const ask = tab === 'ask';
+  document.getElementById('domla-tab-ask').classList.toggle('active', ask);
+  document.getElementById('domla-tab-report').classList.toggle('active', !ask);
+  const pa = document.getElementById('domla-pane-ask'), pr = document.getElementById('domla-pane-report');
+  pa.classList.toggle('hidden', !ask); pa.classList.toggle('flex', ask);
+  pr.classList.toggle('hidden', ask); pr.classList.toggle('flex', !ask);
+};
+
+function appendDomlaMsg(role, html) {
+  const box = document.getElementById('domla-messages');
+  if (!box) return null;
+  const el = document.createElement('div');
+  if (role === 'user') {
+    el.className = 'flex justify-end fade-in';
+    el.innerHTML = `<div class="domla-user max-w-[80%] px-4 py-2.5 rounded-2xl rounded-br-md">${html}</div>`;
+  } else {
+    el.className = 'flex items-end gap-2 fade-in';
+    el.innerHTML = `<span class="domla-avatar w-7 h-7"></span><div class="domla-bot max-w-[82%] px-4 py-2.5 rounded-2xl rounded-bl-md">${html}</div>`;
+  }
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
+  return el;
+}
+
+function initDomlaWelcome() {
+  const box = document.getElementById('domla-messages');
+  if (box && !box.children.length) {
+    const uName = currentUser?.fullName ? `, <b>${escapeHtml(currentUser.fullName.split(' ')[0])}</b>` : '';
+    appendDomlaMsg('bot', `Assalomu alaykum${uName}! 👋 Men <b>Domla AI</b>man. Darslar, masalalar, sayt bo‘yicha qiyinchiliklar yoki istalgan boshqa mavzuda savol bering.`);
+  }
+}
+
+// Server javob bermasa ham sayt bo'yicha asosiy savollarga javob beradigan zaxira
+function domlaLocalAnswer(q) {
+  const t = q.toLowerCase();
+  const has = (...w) => w.some(x => t.includes(x));
+  if (has('parol', 'kod', 'unut', 'tikla')) return 'Kodni (parolni) unutgan bo‘lsangiz: chiqib, Kirish oynasida **“Kodni tiklash”** tugmasini bosing → ro‘yxatdan o‘tgan Gmail yoki telefon raqamingizni kiriting → tasdiqlangach yangi kod qo‘ying. Eski natijalaringiz saqlanib qoladi.';
+  if (has('ro\'yxat', 'royxat', 'ro‘yxat', 'kirish', 'kira olma', 'login')) return 'Ro‘yxatdan o‘tish: Ism, Familiya, telefon raqam (+998 bilan) yoki Gmail, kamida 6 belgili kod va yo‘nalishni tanlaysiz. Keyin “Kirish” tabida shu telefon/Gmail va kod bilan kirasiz. Kira olmasangiz, raqamni +998 bilan to‘liq yozganingizni tekshiring.';
+  if (has('blok', 'test', 'ball', 'vaqt', 'daqiqa', 'qoida')) return '**Testlar:** har bir fan bo‘yicha alohida test — 15 daqiqa. **Blok test** — 5 fandan aralash 15 ta savol, 30 daqiqa. Har bir to‘g‘ri javob odatda **3.1 ball**. Test tugagach har bir savolning izohi ko‘rsatiladi va natija Reytingga qo‘shiladi.';
+  if (has('video', 'dars')) return 'Video darslar yuqori menyudagi **“Video Darsliklar”** bo‘limida. Video ochilmasa, sahifani yangilang (F5) yoki internetni tekshiring.';
+  if (has('formula')) return 'Barcha formulalar yuqori menyudagi **“Formulalar”** bo‘limida, fanlar bo‘yicha ajratilgan.';
+  if (has('reyting', 'natija', 'o\'rin')) return 'Natijalaringiz va boshqa abituriyentlar bilan solishtirish — yuqori menyudagi **“Reyting”** bo‘limida.';
+  if (has('sayt', 'platforma', 'qanday ishla')) return 'AbituriyentPro’da: **Testlar** (5 fan + Blok test), **Video Darsliklar**, **Formulalar** va **Reyting** bo‘limlari bor. Savollaringizni shu yerda, Domla AI’ga yozishingiz mumkin.';
+  return null;
+}
+
+window.sendQuickDomla = function (text) {
+  const input = document.getElementById('domla-input');
+  if (!input) return;
+  input.value = text;
+  handleDomlaSubmit(new Event('submit'));
+};
+
+window.handleDomlaSubmit = async function (e) {
+  e.preventDefault();
+  const input = document.getElementById('domla-input');
+  const submitBtn = document.querySelector('#domla-pane-ask button[type="submit"]');
+  const prompt = (input?.value || '').trim();
+  if (!prompt) return;
+
+  input.value = '';
+  if (submitBtn) submitBtn.disabled = true;
+  document.getElementById('domla-quick')?.classList.add('hidden');
+  appendDomlaMsg('user', escapeHtml(prompt));
+  const waitEl = appendDomlaMsg('bot', '<span class="domla-dots"><span></span><span></span><span></span></span>');
+
+  let replyText = '', failReason = '';
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 30000);
+    const { response, rawText, data } = await domlaPost({ message: prompt, history: domlaChatHistory.slice(-8) }, ctrl.signal);
+    clearTimeout(timer);
+    if (response.ok && typeof data.reply === 'string' && data.reply.trim()) {
+      replyText = data.reply.trim();
+    } else {
+      failReason = data?.error || `Server javobi (${response.status}): ${rawText.slice(0, 160) || 'bo‘sh'}`;
+    }
+  } catch (err) {
+    failReason = err?.name === 'AbortError' ? 'Server 30 soniyada javob bermadi' : `Ulanib bo‘lmadi (${err?.message || 'tarmoq xatosi'})`;
+  }
+  waitEl?.remove();
+
+  if (replyText) {
+    domlaChatHistory.push({ role: 'user', text: prompt }, { role: 'model', text: replyText });
+    if (domlaChatHistory.length > 16) domlaChatHistory.splice(0, domlaChatHistory.length - 16);
+    appendDomlaMsg('bot', formatAiReplyToHtml(replyText));
+  } else {
+    console.warn('Domla AI xatosi:', failReason, '| Manzil:', DOMLA_AI_ENDPOINT);
+    const local = domlaLocalAnswer(prompt);
+    if (local) {
+      appendDomlaMsg('bot', formatAiReplyToHtml(local));
+    } else {
+      appendDomlaMsg('bot', `Kechirasiz, hozir AI serveriga ulana olmadim. Birozdan keyin qayta urinib ko‘ring.<br><span class="text-[11px] text-sky-200/50">Texnik sabab: ${escapeHtml(failReason)}</span>`);
+    }
+  }
+  if (submitBtn) submitBtn.disabled = false;
+  input?.focus();
+};
+
+window.submitDomlaReport = async function () {
+  const textEl = document.getElementById('domla-report-text');
+  const msgEl = document.getElementById('domla-report-msg');
+  const btn = document.getElementById('domla-report-btn');
+  const text = (textEl.value || '').trim();
+  if (text.length < 5) { msgEl.className = 'text-xs text-rose-400'; msgEl.textContent = 'Iltimos, muammoni biroz batafsilroq yozing.'; return; }
+  const report = {
+    type: document.getElementById('domla-report-type').value,
+    text,
+    user: currentUser ? `${currentUser.fullName || ''} (${currentUser.contact || ''})` : 'Mehmon',
+    page: document.querySelector('.view-section:not(.hidden)')?.id || '',
+    date: new Date().toISOString()
+  };
+  try {
+    const list = JSON.parse(localStorage.getItem('ab_error_reports') || '[]');
+    list.push(report); localStorage.setItem('ab_error_reports', JSON.stringify(list.slice(-100)));
+  } catch {}
+  btn.disabled = true;
+  try {
+    await domlaPost({ type: 'report', report });
+  } catch {}
+  btn.disabled = false;
+  textEl.value = '';
+  msgEl.className = 'text-xs text-emerald-400';
+  msgEl.textContent = 'Rahmat! Xabaringiz administratorga yuborildi.';
+};
+
+// ---- Test natijalarini AI bilan bog'lash ----
+function openDomlaAndAsk(text) {
+  const panel = document.getElementById('domla-side-panel');
+  if (panel && panel.classList.contains('hidden')) toggleDomlaDrawer();
+  setDomlaTab('ask');
+  sendQuickDomla(text);
+}
+window.askDomlaAboutQuestion = function (i) {
+  const q = quizState.questions[i]; if (!q) return;
+  const L = ['A', 'B', 'C', 'D'], ua = quizState.userAnswers[i];
+  const opts = q.options.map((o, k) => `${L[k]}) ${o}`).join('\n');
+  const mine = ua === undefined ? 'javob belgilamaganman' : `men ${L[ua]} ni tanladim`;
+  openDomlaAndAsk(`Shu test savolini bosqichma-bosqich tushuntirib bering (${q.topic}):\n${q.question}\n${opts}\nTo'g'ri javob: ${L[q.correct]}. ${mine}. Nega to'g'ri javob shu va xatom qayerda?`);
+};
+window.askDomlaTestAnalysis = function () {
+  const L = ['A', 'B', 'C', 'D'];
+  const wrong = quizState.questions.map((q, i) => ({ q, i, ua: quizState.userAnswers[i] })).filter(x => x.ua !== x.q.correct);
+  const d = quizState.lastResultData || {};
+  if (!wrong.length) { openDomlaAndAsk(`Men ${MODE_NAMES[d.mode] || 'test'} bo'yicha ${d.correct}/${d.total} to'g'ri topdim. Keyingi bosqich uchun qanday qiyinroq mavzularga tayyorlanishni maslahat berasiz?`); return; }
+  const list = wrong.slice(0, 10).map(x => `- ${x.q.topic}: ${x.q.question.replace(/\n/g, ' ').slice(0, 140)} (men: ${x.ua === undefined ? 'belgilamadim' : L[x.ua]}, to'g'ri: ${L[x.q.correct]})`).join('\n');
+  openDomlaAndAsk(`Men ${MODE_NAMES[d.mode] || 'test'} bo'yicha ${d.correct}/${d.total} to'g'ri topdim. Xato qilgan savollarim:\n${list}\nZaif mavzularimni aniqlab, nimani qanday takrorlashim kerakligini qisqa reja bilan ayting.`);
+};
+
+setDomlaTab('ask');
+</script>
+</body>
+</html>
